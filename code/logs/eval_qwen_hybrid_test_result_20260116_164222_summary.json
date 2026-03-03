@@ -1,0 +1,61 @@
+{
+  "timestamp": "20260116_164222",
+  "result_file": "code/results/qwen_hybrid_test_result.json",
+  "total_samples": 800,
+  "metrics": {
+    "all": {
+      "count": 800,
+      "em": 0.535,
+      "precision": 0.7128658199889564,
+      "recall": 0.7050791916985254,
+      "f1": 0.7089511257550797
+    },
+    "VS": {
+      "count": 278,
+      "em": 0.42805755395683454,
+      "precision": 0.42805755395683454,
+      "recall": 0.42805755395683454,
+      "f1": 0.42805755395683454
+    },
+    "IS": {
+      "count": 307,
+      "em": 0.8762214983713354,
+      "precision": 0.8766233766233766,
+      "recall": 0.8794788273615635,
+      "f1": 0.8780487804878049
+    },
+    "VM": {
+      "count": 16,
+      "em": 0.5,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75
+    },
+    "IM": {
+      "count": 3,
+      "em": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "MM": {
+      "count": 196,
+      "em": 0.14795918367346939,
+      "precision": 0.734520780322307,
+      "recall": 0.7216666666666667,
+      "f1": 0.7280369903320724
+    }
+  },
+  "ia_grounding_stats": {
+    "ia_status": {
+      "all_valid": 408,
+      "all_invalid": 323,
+      "mixed": 69
+    },
+    "grounding": {
+      "invalid": 272,
+      "skipped": 323,
+      "valid": 205
+    }
+  }
+}

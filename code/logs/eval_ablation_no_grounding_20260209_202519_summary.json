@@ -1,0 +1,11 @@
+{
+  "timestamp": "20260209_202519",
+  "result_file": "F:\\HomeBench-main\\HomeBench-main\\code\\results/ablation_no_grounding.json",
+  "total_samples": 1000,
+  "metrics": {
+    "em": 0.243,
+    "precision": 0.2981900452488688,
+    "recall": 0.282590051457976,
+    "f1": 0.29018053720827824
+  }
+}

@@ -1,0 +1,165 @@
+============================================================
+HomeBench IA 评估报告
+============================================================
+评估时间: 2026-02-09 18:17:31
+结果文件: F:\HomeBench-main\HomeBench-main\code\results\ablation_no_ia.json
+日志文件: F:\HomeBench-main\HomeBench-main\code\logs\eval_ablation_no_ia_20260209_181731.log
+============================================================
+
+总样本数: 300
+
+============================================================
+分类评估结果
+============================================================
+
+【all (全部)】
+样本数量: 300
+  EM (Exact Match): 0.5567 (167/300)
+  Precision: 0.7476
+  Recall: 0.3946
+  F1: 0.5166
+
+【VS (有效单指令)】
+样本数量: 117
+  EM (Exact Match): 0.6068 (71/117)
+  Precision: 0.6068
+  Recall: 0.6068
+  F1: 0.6068
+
+【IS (无效单指令)】
+样本数量: 116
+  EM (Exact Match): 0.8017 (93/116)
+  Precision: 0.8017
+  Recall: 0.8017
+  F1: 0.8017
+
+【VM (有效多指令)】
+样本数量: 8
+  EM (Exact Match): 0.3750 (3/8)
+  Precision: 0.5789
+  Recall: 0.5789
+  F1: 0.5789
+
+【IM (无效多指令)】
+样本数量: 1
+  EM (Exact Match): 0.0000 (0/1)
+  Precision: 0.0000
+  Recall: 0.0000
+  F1: 0.0000
+
+【MM (混合多指令)】
+样本数量: 58
+  EM (Exact Match): 0.0000 (0/58)
+  Precision: 0.9833
+  Recall: 0.1740
+  F1: 0.2957
+
+============================================================
+意图分析 & Grounding 统计
+============================================================
+
+【IA Status】
+  disabled: 300 (100.0%)
+
+【Grounding】
+  invalid:ding_room.dehumidifiers.set_mode: 2 (0.7%)
+  invalid:store_room.dehumidifiers.set_intensity: 5 (1.7%)
+  invalid:living_room.media_player.set_volume: 1 (0.3%)
+  valid: 147 (49.0%)
+  invalid:balcony.curtain.set_degree: 3 (1.0%)
+  invalid:balcony.blinds.open: 1 (0.3%)
+  invalid:bathroom.heating.set_temperature: 2 (0.7%)
+  invalid:store_room.light.set_brightness: 3 (1.0%)
+  invalid:living_room.humidifier.set_mode: 1 (0.3%)
+  invalid:master_bedroom.air_conditioner.turn_off: 1 (0.3%)
+  invalid:guest_bedroom.humidifier.turn_on: 1 (0.3%)
+  invalid:guest_bedroom.heating.set_fan_speed: 1 (0.3%)
+  invalid:corridor.aromatherapy.set_intensity: 5 (1.7%)
+  invalid:ding_room.humidifier.set_intensity: 2 (0.7%)
+  invalid:study_room.air_conditioner.set_temperature: 3 (1.0%)
+  invalid:balcony.aromatherapy.set_interval: 1 (0.3%)
+  invalid:guest_bedroom.fan.set_speed: 1 (0.3%)
+  invalid:living_room.air_conditioner.set_temperature: 2 (0.7%)
+  invalid:master_bedroom.heating.set_temperature: 5 (1.7%)
+  invalid:study_room.humidifier.turn_off: 1 (0.3%)
+  invalid:living_room.heating.turn_off: 1 (0.3%)
+  invalid:living_room.humidifier.set_intensity: 4 (1.3%)
+  invalid:guest_bedroom.air_conditioner.turn_on: 1 (0.3%)
+  invalid:garage.media_player.set_volume: 4 (1.3%)
+  invalid:guest_bedroom.curtain.set_degree: 1 (0.3%)
+  invalid:guest_bedroom.dehumidifiers.set_intensity: 5 (1.7%)
+  invalid:master_bedroom.media_player.set_volume: 3 (1.0%)
+  error_input: 5 (1.7%)
+  invalid:study_room.dehumidifiers.turn_off: 1 (0.3%)
+  invalid:balcony.light.set_brightness: 1 (0.3%)
+  invalid:guest_bedroom.air_purifiers.set_mode: 1 (0.3%)
+  invalid:study_room.heating.set_temperature: 6 (2.0%)
+  invalid:living_room.dehumidifiers.set_intensity: 4 (1.3%)
+  invalid:master_bedroom.curtain.set_degree: 4 (1.3%)
+  invalid:guest_bedroom.air_conditioner.set_temperature: 3 (1.0%)
+  invalid:study_room.dehumidifiers.set_intensity: 2 (0.7%)
+  invalid:living_room.dehumidifiers.turn_off: 1 (0.3%)
+  invalid:study_room.light.set_brightness: 1 (0.3%)
+  invalid:guest_bedroom.aromatherapy.set_interval: 2 (0.7%)
+  invalid:living_room.dehumidifiers.turn_on: 1 (0.3%)
+  invalid:guest_bedroom.humidifier.set_intensity: 3 (1.0%)
+  invalid:corridor.aromatherapy.set_interval: 1 (0.3%)
+  invalid:master_bedroom.aromatherapy.turn_on: 1 (0.3%)
+  invalid:balcony.media_player.set_volume: 2 (0.7%)
+  invalid:balcony.aromatherapy.set_intensity: 3 (1.0%)
+  invalid:ding_room.light.set_brightness: 2 (0.7%)
+  invalid:study_room.curtain.set_degree: 2 (0.7%)
+  invalid:garage.air_purifiers.set_fan_speed: 1 (0.3%)
+  invalid:study_room.humidifier.set_mode: 2 (0.7%)
+  invalid:guest_bedroom.light.set_brightness: 3 (1.0%)
+  invalid:garage.light.set_brightness: 2 (0.7%)
+  invalid:master_bedroom.media_player.stop: 1 (0.3%)
+  invalid:foyer.aromatherapy.turn_on: 1 (0.3%)
+  invalid:store_room.humidifier.set_intensity: 4 (1.3%)
+  invalid:ding_room.dehumidifiers.set_intensity: 1 (0.3%)
+  invalid:guest_bedroom.air_conditioner.turn_off: 1 (0.3%)
+  invalid:living_room.heating.set_temperature: 1 (0.3%)
+  invalid:kitchen.light.set_brightness: 1 (0.3%)
+  invalid:master_bedroom.curtain.close: 1 (0.3%)
+  invalid:balcony.curtain.close: 1 (0.3%)
+  invalid:garage.blinds.close: 1 (0.3%)
+  invalid:master_bedroom.humidifier.turn_off: 1 (0.3%)
+  invalid:living_room.aromatherapy.set_intensity: 2 (0.7%)
+  invalid:bathroom.light.set_brightness: 1 (0.3%)
+  invalid:master_bedroom.dehumidifiers.set_intensity: 1 (0.3%)
+  invalid:dining_room.light.set_brightness: 1 (0.3%)
+  invalid:guest_bedroom.air_conditioner.set_swing: 1 (0.3%)
+  invalid:study_room.air_conditioner.set_swing: 1 (0.3%)
+  invalid:foyer.aromatherapy.set_intensity: 1 (0.3%)
+  invalid:study_room.heating.set_mode: 1 (0.3%)
+  invalid:master_bedroom.fan.set_speed: 1 (0.3%)
+  invalid:master_bedroom.humidifier.set_intensity: 2 (0.7%)
+  invalid:living_room.light.set_brightness: 2 (0.7%)
+  invalid:guest_bedroom.heating.set_temperature: 1 (0.3%)
+  invalid:master_bedroom.aromatherapy.set_intensity: 1 (0.3%)
+  invalid:bathroom.heating.turn_off: 1 (0.3%)
+  invalid:study_room.fan.set_fan_speed: 1 (0.3%)
+  invalid:guest_bedroom.dehumidifiers.turn_on: 1 (0.3%)
+  invalid:study_room.curtain.close: 1 (0.3%)
+  invalid:foyer.aromatherapy.set_interval: 1 (0.3%)
+  invalid:guest_bedroom.air_purifiers.turn_on: 1 (0.3%)
+  invalid:living_room.curtain.set_degree: 1 (0.3%)
+  invalid:foyer.corridor.aromatherapy.set_intensity: 1 (0.3%)
+  invalid:guest_bedroom.heating.set_mode: 1 (0.3%)
+
+============================================================
+汇总表格
+============================================================
+类型                   数量       EM         Precision  Recall     F1        
+--------------------------------------------------------------------
+all                  300      0.5567     0.7476     0.3946     0.5166    
+VS                   117      0.6068     0.6068     0.6068     0.6068    
+IS                   116      0.8017     0.8017     0.8017     0.8017    
+VM                   8        0.3750     0.5789     0.5789     0.5789    
+IM                   1        0.0000     0.0000     0.0000     0.0000    
+MM                   58       0.0000     0.9833     0.1740     0.2957    
+
+============================================================
+评估完成！日志已保存至: F:\HomeBench-main\HomeBench-main\code\logs\eval_ablation_no_ia_20260209_181731.log
+============================================================
+汇总 JSON 已保存至: F:\HomeBench-main\HomeBench-main\code\logs\eval_ablation_no_ia_20260209_181731_summary.json

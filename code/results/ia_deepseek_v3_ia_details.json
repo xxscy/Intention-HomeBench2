@@ -1,0 +1,3956 @@
+[
+  {
+    "id": "home86_multi_329",
+    "type": "multi8_mix",
+    "user_instruction": "Set the humidifier intensity to 90 in the guest bedroom, decrease the brightness of the light in the balcony by 43 percent, decrease the brightness of the light in the master bedroom by 45 percent, adjust the dehumidifier intensity to 70 in the dining room, raise the air conditioner temperature in the master bedroom by 1 degree, increase the curtain degree by 20 percent in the living room, set the heating temperature to 29 in the study room, and turn off the light in the study room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the humidifier intensity to 90 in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "humidifier",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "decrease the brightness of the light in the balcony by 43 percent",
+          "room": "balcony",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "decrease the brightness of the light in the master bedroom by 45 percent",
+          "room": "master_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the dehumidifier intensity to 70 in the dining room",
+          "room": "ding_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "raise the air conditioner temperature in the master bedroom by 1 degree",
+          "room": "master_bedroom",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "increase the curtain degree by 20 percent in the living room",
+          "room": "living_room",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the heating temperature to 29 in the study room",
+          "room": "study_room",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "turn off the light in the study room",
+          "room": "study_room",
+          "device": "light",
+          "action": "turn_off",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "decrease the brightness of the light in the balcony by 43 percent",
+        "decrease the brightness of the light in the master bedroom by 45 percent",
+        "increase the curtain degree by 20 percent in the living room",
+        "turn off the light in the study room"
+      ],
+      "invalid_operations": [
+        "Set the humidifier intensity to 90 in the guest bedroom: humidifier does not exist in guest_bedroom",
+        "adjust the dehumidifier intensity to 70 in the dining room: dehumidifiers in ding_room do not support set_intensity",
+        "raise the air conditioner temperature in the master bedroom by 1 degree: air_conditioner does not exist in master_bedroom",
+        "set the heating temperature to 29 in the study room: heating in study_room does not support set_temperature"
+      ],
+      "sanitized_instruction": "decrease the brightness of the light in the balcony by 43 percent, decrease the brightness of the light in the master bedroom by 45 percent, increase the curtain degree by 20 percent in the living room, and turn off the light in the study room"
+    },
+    "final_output": "{balcony.light.set_brightness(40); master_bedroom.light.set_brightness(20); living_room.curtain.set_degree(20); study_room.light.turn_off();,error_input,error_input,error_input,error_input}",
+    "expected": "'''error_input,balcony.light.set_brightness(40),master_bedroom.light.set_brightness(20),error_input,error_input,living_room.curtain.set_degree(20),error_input,study_room.light.turn_off(),'''"
+  },
+  {
+    "id": "home74_one_450",
+    "type": "normal",
+    "user_instruction": "Set the brightness of the light to 20 in the bathroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light to 20 in the bathroom",
+          "room": "bathroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light to 20 in the bathroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light to 20 in the bathroom"
+    },
+    "final_output": "{bathroom.light.set_brightness(20);}",
+    "expected": "''' bathroom.light.set_brightness(20)'''"
+  },
+  {
+    "id": "home69_one_1165",
+    "type": "unexist_device",
+    "user_instruction": "Set the intensity of the aromatherapy in the foyer to 50.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the aromatherapy in the foyer to 50",
+          "room": "foyer",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the intensity of the aromatherapy in the foyer to 50: Device 'aromatherapy' does not exist in the foyer"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home27_one_366",
+    "type": "normal",
+    "user_instruction": "Set the intensity of the aromatherapy device to 80 on the balcony.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the aromatherapy device to 80 on the balcony",
+          "room": "balcony",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the intensity of the aromatherapy device to 80 on the balcony"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the intensity of the aromatherapy device to 80 on the balcony"
+    },
+    "final_output": "{balcony.aromatherapy.set_intensity(80);}",
+    "expected": "''' balcony.aromatherapy.set_intensity(80)'''"
+  },
+  {
+    "id": "home28_one_1013",
+    "type": "unexist_device",
+    "user_instruction": "Close the curtains in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Close the curtains in the living room",
+          "room": "living_room",
+          "device": "curtain",
+          "action": "close",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Close the curtains in the living room: Device 'curtain' does not exist in 'living_room'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home83_one_80",
+    "type": "normal",
+    "user_instruction": "Set the intensity of the dehumidifier to 50 in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the dehumidifier to 50 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the intensity of the dehumidifier to 50 in the master bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the intensity of the dehumidifier to 50 in the master bedroom"
+    },
+    "final_output": "{master_bedroom.dehumidifiers.set_intensity(50);}",
+    "expected": "''' master_bedroom.dehumidifiers.set_intensity(50)'''"
+  },
+  {
+    "id": "home72_one_616",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the fan speed of the heating system to high in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the fan speed of the heating system to high in the master bedroom",
+          "room": "master_bedroom",
+          "device": "heating",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the fan speed of the heating system to high in the master bedroom: The heating device does not support setting fan speed"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home65_one_1301",
+    "type": "unexist_device",
+    "user_instruction": "Set the heating temperature in the bathroom to 21 degrees.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the heating temperature in the bathroom to 21 degrees",
+          "room": "bathroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the heating temperature in the bathroom to 21 degrees: Device 'heating' does not exist in the bathroom"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home88_multi_271",
+    "type": "multi7_mix",
+    "user_instruction": "Open the blinds in the dining room, increase the intensity of the humidifier in the study room by 40 percent, set the intensity of the aromatherapy in the balcony to 70, adjust the dehumidifiers intensity to 20 in the master bedroom, set the brightness of the light to 70 in the master bedroom, set the air conditioner temperature to 24 in the guest bedroom, and set the air conditioner temperature to 30 in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Open the blinds in the dining room",
+          "room": "ding_room",
+          "device": "blinds",
+          "action": "open",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "increase the intensity of the humidifier in the study room by 40 percent",
+          "room": "study_room",
+          "device": "humidifier",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "set the intensity of the aromatherapy in the balcony to 70",
+          "room": "balcony",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "adjust the dehumidifiers intensity to 20 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "set the brightness of the light to 70 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the air conditioner temperature to 24 in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the air conditioner temperature to 30 in the living room",
+          "room": "living_room",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "set the brightness of the light to 70 in the master bedroom",
+        "set the air conditioner temperature to 24 in the guest bedroom"
+      ],
+      "invalid_operations": [
+        "Open the blinds in the dining room: blinds device does not exist in dining room",
+        "increase the intensity of the humidifier in the study room by 40 percent: humidifier device does not exist in study room",
+        "set the intensity of the aromatherapy in the balcony to 70: aromatherapy device does not exist in balcony",
+        "adjust the dehumidifiers intensity to 20 in the master bedroom: dehumidifiers device does not exist in master bedroom",
+        "set the air conditioner temperature to 30 in the living room: air_conditioner device does not exist in living room"
+      ],
+      "sanitized_instruction": "set the brightness of the light to 70 in the master bedroom, set the air conditioner temperature to 24 in the guest bedroom"
+    },
+    "final_output": "{master_bedroom.light.set_brightness(70); guest_bedroom.air_conditioner.set_temperature(24);,error_input,error_input,error_input,error_input,error_input}",
+    "expected": "'''error_input,error_input,error_input,error_input,master_bedroom.light.set_brightness(70),guest_bedroom.air_conditioner.set_temperature(24),error_input,'''"
+  },
+  {
+    "id": "home73_multi_369",
+    "type": "multi9_mix",
+    "user_instruction": "Set the brightness of the light to 60 in the guest bedroom, then to 30 in the guest bedroom, decrease the heating temperature by 7 degrees in the study room, set the heating temperature to 24 in the master bedroom, lower the air conditioner temperature by 5 degrees in the living room, set the fan speed to medium in the master bedroom, adjust the air conditioner temperature to 20 in the study room, increase the brightness of the light to 100 in the balcony, and increase the intensity of the humidifier by 13 percent in the study room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light to 60 in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Set the brightness of the light to 30 in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Decrease the heating temperature by 7 degrees in the study room",
+          "room": "study_room",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Set the heating temperature to 24 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Lower the air conditioner temperature by 5 degrees in the living room",
+          "room": "living_room",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Set the fan speed to medium in the master bedroom",
+          "room": "master_bedroom",
+          "device": "fan",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Adjust the air conditioner temperature to 20 in the study room",
+          "room": "study_room",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Increase the brightness of the light to 100 in the balcony",
+          "room": "balcony",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Increase the intensity of the humidifier by 13 percent in the study room",
+          "room": "study_room",
+          "device": "humidifier",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Adjust the air conditioner temperature to 20 in the study room",
+        "Increase the brightness of the light to 100 in the balcony",
+        "Increase the intensity of the humidifier by 13 percent in the study room"
+      ],
+      "invalid_operations": [
+        "Set the brightness of the light to 60 in the guest bedroom: The guest bedroom light does not support brightness adjustment.",
+        "Set the brightness of the light to 30 in the guest bedroom: The guest bedroom light does not support brightness adjustment.",
+        "Decrease the heating temperature by 7 degrees in the study room: The study room does not have a heating device.",
+        "Set the heating temperature to 24 in the master bedroom: The master bedroom heating does not support temperature adjustment.",
+        "Lower the air conditioner temperature by 5 degrees in the living room: The living room does not have an air conditioner device.",
+        "Set the fan speed to medium in the master bedroom: The master bedroom fan does not support fan speed adjustment."
+      ],
+      "sanitized_instruction": "Adjust the air conditioner temperature to 20 in the study room, increase the brightness of the light to 100 in the balcony, and increase the intensity of the humidifier by 13 percent in the study room."
+    },
+    "final_output": "{study_room.air_conditioner.set_temperature(20); balcony.light.set_brightness(100); study_room.humidifier.set_intensity(60);,error_input,error_input,error_input,error_input,error_input,error_input}",
+    "expected": "'''error_input,error_input,error_input,error_input,error_input,error_input,study_room.air_conditioner.set_temperature(20),balcony.light.set_brightness(100),study_room.humidifier.set_intensity(60),'''"
+  },
+  {
+    "id": "home36_one_943",
+    "type": "unexist_device",
+    "user_instruction": "Set the heating temperature to 30 degrees in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the heating temperature to 30 degrees in the living room",
+          "room": "living_room",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the heating temperature to 30 degrees in the living room: Device 'heating' does not exist in living_room"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home66_one_650",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the brightness of the light in the corridor to 90.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light in the corridor to 90",
+          "room": "corridor",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light in the corridor to 90"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light in the corridor to 90"
+    },
+    "final_output": "{corridor.light.set_brightness(90);}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home56_one_130",
+    "type": "normal",
+    "user_instruction": "Set the brightness of the light to 10 in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light to 10 in the living room",
+          "room": "living_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light to 10 in the living room"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light to 10 in the living room"
+    },
+    "final_output": "{living_room.light.set_brightness(10);}",
+    "expected": "''' living_room.light.set_brightness(10)'''"
+  },
+  {
+    "id": "home45_one_212",
+    "type": "normal",
+    "user_instruction": "Set the intensity of the aromatherapy device to 80 in the guest bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the aromatherapy device to 80 in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the intensity of the aromatherapy device to 80 in the guest bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the intensity of the aromatherapy device to 80 in the guest bedroom"
+    },
+    "final_output": "{guest_bedroom.aromatherapy.set_intensity(80);}",
+    "expected": "''' guest_bedroom.aromatherapy.set_intensity(80)'''"
+  },
+  {
+    "id": "home34_one_367",
+    "type": "normal",
+    "user_instruction": "Increase the brightness of the light in the study room by 8 percent.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the brightness of the light in the study room by 8 percent",
+          "room": "study_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Increase the brightness of the light in the study room by 8 percent"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Increase the brightness of the light in the study room by 8 percent"
+    },
+    "final_output": "{study_room.light.set_brightness(60)}",
+    "expected": "''' study_room.light.set_brightness(60)'''"
+  },
+  {
+    "id": "home0_multi_36",
+    "type": "multi2_mix",
+    "user_instruction": "Set the curtain degree to 0 in the living room and adjust the dehumidifier intensity to 70 in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the curtain degree to 0 in the living room",
+          "room": "living_room",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Adjust the dehumidifier intensity to 70 in the living room",
+          "room": "living_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Adjust the dehumidifier intensity to 70 in the living room"
+      ],
+      "invalid_operations": [
+        "Set the curtain degree to 0 in the living room (Device 'curtain' does not exist in 'living_room')"
+      ],
+      "sanitized_instruction": "Adjust the dehumidifier intensity to 70 in the living room"
+    },
+    "final_output": "{living_room.dehumidifiers.set_intensity(70);,error_input}",
+    "expected": "'''error_input,living_room.dehumidifiers.set_intensity(70),'''"
+  },
+  {
+    "id": "home91_one_535",
+    "type": "normal",
+    "user_instruction": "Increase the curtain degree by 10% on the balcony.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the curtain degree by 10% on the balcony",
+          "room": "balcony",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Increase the curtain degree by 10% on the balcony"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Increase the curtain degree by 10% on the balcony"
+    },
+    "final_output": "{balcony.curtain.set_degree(10);}",
+    "expected": "''' balcony.curtain.set_degree(10)'''"
+  },
+  {
+    "id": "home71_one_1289",
+    "type": "unexist_device",
+    "user_instruction": "Set the intensity of the aromatherapy in the foyer to 40.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the aromatherapy in the foyer to 40",
+          "room": "foyer",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the intensity of the aromatherapy in the foyer to 40: Device 'aromatherapy' does not exist in room 'foyer'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home62_one_301",
+    "type": "normal",
+    "user_instruction": "Open the curtains in the living room by increasing their degree by 90 percent.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Open the curtains in the living room by increasing their degree by 90 percent",
+          "room": "living_room",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Open the curtains in the living room by increasing their degree by 90 percent"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Open the curtains in the living room by increasing their degree by 90 percent"
+    },
+    "final_output": "{living_room.curtain.set_degree(90);}",
+    "expected": "''' living_room.curtain.set_degree(90)'''"
+  },
+  {
+    "id": "home79_one_2",
+    "type": "normal",
+    "user_instruction": "Turn on the air conditioner in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Turn on the air conditioner in the master bedroom",
+          "room": "master_bedroom",
+          "device": "air_conditioner",
+          "action": "turn_on",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Turn on the air conditioner in the master bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Turn on the air conditioner in the master bedroom"
+    },
+    "final_output": "{master_bedroom.air_conditioner.turn_on();}",
+    "expected": "''' master_bedroom.air_conditioner.turn_on()'''"
+  },
+  {
+    "id": "home44_one_548",
+    "type": "normal",
+    "user_instruction": "Decrease the volume of the media player on the balcony by 2 percent.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Decrease the volume of the media player on the balcony by 2 percent",
+          "room": "balcony",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Decrease the volume of the media player on the balcony by 2 percent"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Decrease the volume of the media player on the balcony by 2 percent"
+    },
+    "final_output": "{balcony.media_player.set_volume(70)}",
+    "expected": "''' balcony.media_player.set_volume(70)'''"
+  },
+  {
+    "id": "home9_one_797",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the brightness of the light to 10 in the guest bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light to 10 in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the brightness of the light to 10 in the guest bedroom: The light in guest_bedroom does not support setting brightness"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home46_one_1005",
+    "type": "unexist_device",
+    "user_instruction": "Set the fan speed to automatic mode in the guest bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the fan speed to automatic mode in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "air_conditioner",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the fan speed to automatic mode in the guest bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the fan speed to automatic mode in the guest bedroom"
+    },
+    "final_output": "{guest_bedroom.air_conditioner.set_fan_speed(fan_speed:auto);}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home76_one_1019",
+    "type": "unexist_device",
+    "user_instruction": "Set the air conditioner in the study room to swing mode automatically.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the air conditioner in the study room to swing mode automatically",
+          "room": "study_room",
+          "device": "air_conditioner",
+          "action": "set_swing",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the air conditioner in the study room to swing mode automatically: Device 'air_conditioner' does not exist in 'study_room'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home26_one_632",
+    "type": "normal",
+    "user_instruction": "Set the intensity of the dehumidifier to 60 in the store room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the dehumidifier to 60 in the store room",
+          "room": "store_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the intensity of the dehumidifier to 60 in the store room"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the intensity of the dehumidifier to 60 in the store room"
+    },
+    "final_output": "{store_room.dehumidifiers.set_intensity(intensity:60);}",
+    "expected": "''' store_room.dehumidifiers.set_intensity(60)'''"
+  },
+  {
+    "id": "home81_one_368",
+    "type": "normal",
+    "user_instruction": "Set the temperature of the air conditioner in the study room to 26 degrees.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the temperature of the air conditioner in the study room to 26 degrees",
+          "room": "study_room",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the temperature of the air conditioner in the study room to 26 degrees"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the temperature of the air conditioner in the study room to 26 degrees"
+    },
+    "final_output": "{study_room.air_conditioner.set_temperature(26);}",
+    "expected": "''' study_room.air_conditioner.set_temperature(26)'''"
+  },
+  {
+    "id": "home9_one_802",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the brightness of the light in the guest bedroom to 60.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light in the guest bedroom to 60",
+          "room": "guest_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the brightness of the light in the guest bedroom to 60: The 'light' device in 'guest_bedroom' does not support 'set_brightness' action."
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home91_one_1089",
+    "type": "unexist_device",
+    "user_instruction": "Set the intensity of the humidifier to 40 in the guest bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the humidifier to 40 in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the intensity of the humidifier to 40 in the guest bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the intensity of the humidifier to 40 in the guest bedroom"
+    },
+    "final_output": "{guest_bedroom.dehumidifiers.set_intensity(40);}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home71_multi_299",
+    "type": "multi7_mix",
+    "user_instruction": "Set the air conditioner in the guest bedroom to swing automatically, decrease the temperature by 3 degrees, increase the temperature in the master bedroom by 4 degrees; turn off the light in the corridor, adjust the curtain in the study room to increase by 70%, decrease the intensity of the aromatherapy in the corridor by 9%, and set the brightness of the light in the guest bedroom to 30%.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the air conditioner in the guest bedroom to swing automatically",
+          "room": "guest_bedroom",
+          "device": "air_conditioner",
+          "action": "set_swing",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Decrease the temperature by 3 degrees in the guest bedroom air conditioner",
+          "room": "guest_bedroom",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Increase the temperature in the master bedroom by 4 degrees",
+          "room": "master_bedroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Turn off the light in the corridor",
+          "room": "corridor",
+          "device": "light",
+          "action": "turn_off",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Adjust the curtain in the study room to increase by 70%",
+          "room": "study_room",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Decrease the intensity of the aromatherapy in the corridor by 9%",
+          "room": "corridor",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Set the brightness of the light in the guest bedroom to 30%",
+          "room": "guest_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Set the air conditioner in the guest bedroom to swing automatically",
+        "Decrease the temperature by 3 degrees in the guest bedroom air conditioner",
+        "Turn off the light in the corridor",
+        "Adjust the curtain in the study room to increase by 70%",
+        "Decrease the intensity of the aromatherapy in the corridor by 9%",
+        "Set the brightness of the light in the guest bedroom to 30%"
+      ],
+      "invalid_operations": [
+        "Increase the temperature in the master bedroom by 4 degrees: The heating device in master_bedroom does not support set_temperature action."
+      ],
+      "sanitized_instruction": "Set the air conditioner in the guest bedroom to swing automatically, decrease the temperature by 3 degrees, turn off the light in the corridor, adjust the curtain in the study room to increase by 70%, decrease the intensity of the aromatherapy in the corridor by 9%, and set the brightness of the light in the guest bedroom to 30%."
+    },
+    "final_output": "{guest_bedroom.air_conditioner.set_swing('auto'); guest_bedroom.air_conditioner.set_temperature(16); corridor.light.turn_off(); study_room.curtain.set_degree(70); corridor.aromatherapy.set_intensity(40); guest_bedroom.light.set_brightness(30);,error_input}",
+    "expected": "'''guest_bedroom.air_conditioner.set_swing(auto),guest_bedroom.air_conditioner.set_temperature(16),error_input,error_input,study_room.curtain.set_degree(70),corridor.aromatherapy.set_intensity(40),error_input,'''"
+  },
+  {
+    "id": "home18_one_607",
+    "type": "normal",
+    "user_instruction": "Set the brightness of the light to 100 in the garage.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light to 100 in the garage",
+          "room": "garage",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light to 100 in the garage"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light to 100 in the garage"
+    },
+    "final_output": "{garage.light.set_brightness(100);}",
+    "expected": "''' garage.light.set_brightness(100)'''"
+  },
+  {
+    "id": "home79_one_862",
+    "type": "unexist_device",
+    "user_instruction": "Set the heating temperature in the master bedroom to 25 degrees.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the heating temperature in the master bedroom to 25 degrees",
+          "room": "master_bedroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the heating temperature in the master bedroom to 25 degrees: Device 'heating' does not exist in room 'master_bedroom'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home23_one_1161",
+    "type": "unexist_device",
+    "user_instruction": "Open the curtains on the balcony by increasing the degree by 70 percent.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Open the curtains on the balcony by increasing the degree by 70 percent",
+          "room": "balcony",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Operation 'Open the curtains on the balcony by increasing the degree by 70 percent' is invalid because the device 'curtain' does not exist in the 'balcony' room"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home41_one_88",
+    "type": "normal",
+    "user_instruction": "Increase the intensity of the aromatherapy device by 40% in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the intensity of the aromatherapy device by 40% in the master bedroom",
+          "room": "master_bedroom",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Increase the intensity of the aromatherapy device by 40% in the master bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Increase the intensity of the aromatherapy device by 40% in the master bedroom"
+    },
+    "final_output": "{master_bedroom.aromatherapy.set_intensity(80);}",
+    "expected": "''' master_bedroom.aromatherapy.set_intensity(80)'''"
+  },
+  {
+    "id": "home18_multi_187",
+    "type": "multi5_mix",
+    "user_instruction": "Increase the intensity of the dehumidifiers by 50% in the master bedroom, set the air conditioner swing to middle and temperature to 25 degrees in the living room, increase the curtain degree by 80% on the balcony, and decrease the heating temperature by 63 degrees in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the intensity of the dehumidifiers by 50% in the master bedroom",
+          "room": "master_bedroom",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Set the air conditioner swing to middle and temperature to 25 degrees in the living room",
+          "room": "living_room",
+          "device": "air_conditioner",
+          "action": "set_swing and set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Increase the curtain degree by 80% on the balcony",
+          "room": "balcony",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Decrease the heating temperature by 63 degrees in the master bedroom",
+          "room": "master_bedroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Increase the curtain degree by 80% on the balcony",
+        "Decrease the heating temperature by 63 degrees in the master bedroom"
+      ],
+      "invalid_operations": [
+        "Increase the intensity of the dehumidifiers by 50% in the master bedroom: dehumidifiers device does not exist in master_bedroom",
+        "Set the air conditioner swing to middle and temperature to 25 degrees in the living room: air_conditioner device does not exist in living_room"
+      ],
+      "sanitized_instruction": "Increase the curtain degree by 80% on the balcony and decrease the heating temperature by 63 degrees in the master bedroom"
+    },
+    "final_output": "{balcony.curtain.set_degree(80); master_bedroom.heating.set_temperature(20);,error_input,error_input}",
+    "expected": "'''error_input,error_input,error_input,balcony.curtain.set_degree(80),master_bedroom.heating.set_temperature(20),'''"
+  },
+  {
+    "id": "home95_one_747",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the brightness of the light in the bathroom to 40.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light in the bathroom to 40",
+          "room": "bathroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light in the bathroom to 40"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light in the bathroom to 40"
+    },
+    "final_output": "{bathroom.light.set_brightness(40);}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home59_one_1051",
+    "type": "unexist_device",
+    "user_instruction": "Set the fan speed of the heating system to medium in the guest bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the fan speed of the heating system to medium in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "heating",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the fan speed of the heating system to medium in the guest bedroom: Device 'heating' does not exist in room 'guest_bedroom'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home23_multi_441",
+    "type": "multi10_mix",
+    "user_instruction": "Increase the intensity of the humidifier in the study room to 30, turn off the water heater in the kitchen, set the heating mode in the living room, set the brightness of the light on the balcony to 90, set the swing of the air conditioner in the master bedroom to middle, set the fan speed of the air purifiers in the study room to high, set the dehumidifiers in the store room to auto mode, set the brightness of the light in the bathroom to 10, increase the curtain degree by 50 percent in the living room, and increase the brightness of the light on the balcony by 70 percent.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the intensity of the humidifier in the study room to 30",
+          "room": "study_room",
+          "device": "humidifier",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "turn off the water heater in the kitchen",
+          "room": "kitchen",
+          "device": "water_heater",
+          "action": "turn_off",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the heating mode in the living room",
+          "room": "living_room",
+          "device": "heating",
+          "action": "set_mode",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "set the brightness of the light on the balcony to 90",
+          "room": "balcony",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the swing of the air conditioner in the master bedroom to middle",
+          "room": "master_bedroom",
+          "device": "air_conditioner",
+          "action": "set_swing",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "set the fan speed of the air purifiers in the study room to high",
+          "room": "study_room",
+          "device": "air_purifiers",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "set the dehumidifiers in the store room to auto mode",
+          "room": "store_room",
+          "device": "dehumidifiers",
+          "action": "set_mode",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the brightness of the light in the bathroom to 10",
+          "room": "bathroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "increase the curtain degree by 50 percent in the living room",
+          "room": "living_room",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "increase the brightness of the light on the balcony by 70 percent",
+          "room": "balcony",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Increase the intensity of the humidifier in the study room to 30",
+        "turn off the water heater in the kitchen",
+        "set the brightness of the light on the balcony to 90",
+        "set the dehumidifiers in the store room to auto mode",
+        "set the brightness of the light in the bathroom to 10",
+        "increase the curtain degree by 50 percent in the living room",
+        "increase the brightness of the light on the balcony by 70 percent"
+      ],
+      "invalid_operations": [
+        "set the heating mode in the living room: heating device does not exist in living_room",
+        "set the swing of the air conditioner in the master bedroom to middle: air_conditioner device does not exist in master_bedroom",
+        "set the fan speed of the air purifiers in the study room to high: air_purifiers in study_room do not support set_fan_speed action"
+      ],
+      "sanitized_instruction": "Increase the intensity of the humidifier in the study room to 30, turn off the water heater in the kitchen, set the brightness of the light on the balcony to 90, set the dehumidifiers in the store room to auto mode, set the brightness of the light in the bathroom to 10, increase the curtain degree by 50 percent in the living room, and increase the brightness of the light on the balcony by 70 percent."
+    },
+    "final_output": "{study_room.humidifier.set_intensity(30); kitchen.water_heater.turn_off(); balcony.light.set_brightness(90); store_room.dehumidifiers.set_mode('auto'); bathroom.light.set_brightness(10); living_room.curtain.set_degree(50); balcony.light.set_brightness(70);,error_input,error_input,error_input}",
+    "expected": "'''study_room.humidifier.set_intensity(30),kitchen.water_heater.turn_off(),error_input,error_input,error_input,error_input,store_room.dehumidifiers.set_mode(auto),error_input,living_room.curtain.set_degree(50),balcony.light.set_brightness(90),'''"
+  },
+  {
+    "id": "home27_multi_17",
+    "type": "multi2_normal",
+    "user_instruction": "Turn on the humidifier and increase the intensity by 2% in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Turn on the humidifier",
+          "room": "master_bedroom",
+          "device": "humidifier",
+          "action": "turn_on",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Increase the intensity by 2%",
+          "room": "master_bedroom",
+          "device": "humidifier",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Turn on the humidifier",
+        "Increase the intensity by 2%"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Turn on the humidifier and increase the intensity by 2% in the master bedroom."
+    },
+    "final_output": "{master_bedroom.humidifier.turn_on(); master_bedroom.humidifier.set_intensity(10);}",
+    "expected": "'''master_bedroom.humidifier.turn_on(),master_bedroom.humidifier.set_intensity(10),'''"
+  },
+  {
+    "id": "home78_one_1279",
+    "type": "unexist_device",
+    "user_instruction": "Raise the curtain in the balcony by 80%.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Raise the curtain in the balcony by 80%",
+          "room": "balcony",
+          "device": "blinds",
+          "action": "open",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Raise the curtain in the balcony by 80%: Device 'blinds' does not exist in the balcony"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home14_one_806",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the brightness of the light to 0 in the garage.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light to 0 in the garage",
+          "room": "garage",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the brightness of the light to 0 in the garage: The garage light does not support brightness adjustment"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home92_one_1314",
+    "type": "unexist_device",
+    "user_instruction": "Set the intensity of the dehumidifier to 90 in the study room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the dehumidifier to 90 in the study room",
+          "room": "study_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the intensity of the dehumidifier to 90 in the study room: Device 'dehumidifiers' does not exist in study_room"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home94_one_1211",
+    "type": "unexist_device",
+    "user_instruction": "Lower the heating temperature in the study room by 2 degrees.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Lower the heating temperature in the study room by 2 degrees",
+          "room": "study_room",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Lower the heating temperature in the study room by 2 degrees"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Lower the heating temperature in the study room by 2 degrees"
+    },
+    "final_output": "{study_room.air_conditioner.set_temperature(16)}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home48_one_1047",
+    "type": "unexist_device",
+    "user_instruction": "Increase the intensity of the dehumidifier by 30% in the study room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the intensity of the dehumidifier by 30% in the study room",
+          "room": "study_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Increase the intensity of the dehumidifier by 30% in the study room: Device 'dehumidifiers' does not exist in study_room"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home12_one_1214",
+    "type": "unexist_device",
+    "user_instruction": "Set the temperature of the heating system in the study room to 21 degrees.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the temperature of the heating system in the study room to 21 degrees",
+          "room": "study_room",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the temperature of the heating system in the study room to 21 degrees: Device 'heating' does not exist in study_room"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home52_one_63",
+    "type": "normal",
+    "user_instruction": "Turn off the aromatherapy device in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Turn off the aromatherapy device in the master bedroom",
+          "room": "master_bedroom",
+          "device": "aromatherapy",
+          "action": "turn_off",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Turn off the aromatherapy device in the master bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Turn off the aromatherapy device in the master bedroom"
+    },
+    "final_output": "{master_bedroom.aromatherapy.turn_off();}",
+    "expected": "''' master_bedroom.aromatherapy.set_intensity(0)'''"
+  },
+  {
+    "id": "home83_one_718",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the air purifiers in the guest bedroom to sleep mode.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the air purifiers in the guest bedroom to sleep mode",
+          "room": "guest_bedroom",
+          "device": "air_purifiers",
+          "action": "set_mode",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the air purifiers in the guest bedroom to sleep mode: The air purifiers in guest_bedroom do not support setting mode"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home29_one_239",
+    "type": "normal",
+    "user_instruction": "Increase the intensity of the dehumidifier in the dining room by 10 percent.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the intensity of the dehumidifier in the dining room by 10 percent",
+          "room": "ding_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Increase the intensity of the dehumidifier in the dining room by 10 percent"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Increase the intensity of the dehumidifier in the dining room by 10 percent"
+    },
+    "final_output": "{ding_room.dehumidifiers.set_intensity(40);}",
+    "expected": "''' ding_room.dehumidifiers.set_intensity(40)'''"
+  },
+  {
+    "id": "home47_multi_211",
+    "type": "multi6_mix",
+    "user_instruction": "Set the fan speed to high in the kitchen, adjust the media player volume to 100 in the master bedroom, decrease the air conditioner swing by 1 level in the guest bedroom, set the aromatherapy intensity to 10 in the master bedroom, adjust the curtain degree to 70 in the master bedroom, and set the air conditioner temperature to 20 in the study room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the fan speed to high in the kitchen",
+          "room": "kitchen",
+          "device": "fan",
+          "action": "set_speed",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "adjust the media player volume to 100 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "decrease the air conditioner swing by 1 level in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "air_conditioner",
+          "action": "set_swing",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the aromatherapy intensity to 10 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "adjust the curtain degree to 70 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the air conditioner temperature to 20 in the study room",
+          "room": "study_room",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "adjust the media player volume to 100 in the master bedroom",
+        "decrease the air conditioner swing by 1 level in the guest bedroom",
+        "adjust the curtain degree to 70 in the master bedroom",
+        "set the air conditioner temperature to 20 in the study room"
+      ],
+      "invalid_operations": [
+        "Set the fan speed to high in the kitchen: Device 'fan' does not exist in the kitchen",
+        "set the aromatherapy intensity to 10 in the master bedroom: Device 'aromatherapy' does not support 'set_intensity'"
+      ],
+      "sanitized_instruction": "adjust the media player volume to 100 in the master bedroom, decrease the air conditioner swing by 1 level in the guest bedroom, adjust the curtain degree to 70 in the master bedroom, and set the air conditioner temperature to 20 in the study room"
+    },
+    "final_output": "{master_bedroom.media_player.set_volume(100);,guest_bedroom.air_conditioner.set_swing('up');,master_bedroom.curtain.set_degree(70);,study_room.air_conditioner.set_temperature(20);,error_input,error_input}",
+    "expected": "'''error_input,master_bedroom.media_player.set_volume(100),guest_bedroom.air_conditioner.set_swing(up),error_input,master_bedroom.curtain.set_degree(70),study_room.air_conditioner.set_temperature(20),'''"
+  },
+  {
+    "id": "home20_multi_300",
+    "type": "multi8_mix",
+    "user_instruction": "Increase the brightness of the light by 55% in the foyer, set the intensity of the aromatherapy to 100 in the living room, adjust the brightness of the light to 40 in the foyer, set the mode to sleep for the air purifiers in the living room, adjust the volume to 50 for the media player on the balcony, charge the vacuum robot, turn off the fan in the study room, and set the temperature of the water heater to 100 in the kitchen.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the brightness of the light by 55% in the foyer",
+          "room": "foyer",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the intensity of the aromatherapy to 100 in the living room",
+          "room": "living_room",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the brightness of the light to 40 in the foyer",
+          "room": "foyer",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the mode to sleep for the air purifiers in the living room",
+          "room": "living_room",
+          "device": "air_purifiers",
+          "action": "set_mode",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the volume to 50 for the media player on the balcony",
+          "room": "balcony",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "charge the vacuum robot",
+          "room": "VacuumRobot",
+          "device": "vacuum_robot",
+          "action": "charge",
+          "room_exists": false,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "turn off the fan in the study room",
+          "room": "study_room",
+          "device": "fan",
+          "action": "turn_off",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the temperature of the water heater to 100 in the kitchen",
+          "room": "kitchen",
+          "device": "water_heater",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Increase the brightness of the light by 55% in the foyer",
+        "set the intensity of the aromatherapy to 100 in the living room",
+        "adjust the brightness of the light to 40 in the foyer",
+        "set the mode to sleep for the air purifiers in the living room",
+        "adjust the volume to 50 for the media player on the balcony",
+        "turn off the fan in the study room"
+      ],
+      "invalid_operations": [
+        "charge the vacuum robot: Room or device does not exist",
+        "set the temperature of the water heater to 100 in the kitchen: Device does not exist"
+      ],
+      "sanitized_instruction": "Increase the brightness of the light by 55% in the foyer, set the intensity of the aromatherapy to 100 in the living room, adjust the brightness of the light to 40 in the foyer, set the mode to sleep for the air purifiers in the living room, adjust the volume to 50 for the media player on the balcony, turn off the fan in the study room"
+    },
+    "final_output": "{foyer.light.set_brightness(brightness:90);living_room.aromatherapy.set_intensity(intensity:100);foyer.light.set_brightness(brightness:40);living_room.air_purifiers.set_mode(mode:'sleep');balcony.media_player.set_volume(volume:50);study_room.fan.turn_off();,error_input,error_input}",
+    "expected": "'''foyer.light.set_brightness(90),living_room.aromatherapy.set_intensity(100),error_input,error_input,balcony.media_player.set_volume(50),vacuum_robot.charge(),study_room.fan.turn_off(),error_input,'''"
+  },
+  {
+    "id": "home64_one_139",
+    "type": "normal",
+    "user_instruction": "Set the volume of the media player to 70 in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the volume of the media player to 70 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the volume of the media player to 70 in the master bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the volume of the media player to 70 in the master bedroom"
+    },
+    "final_output": "{master_bedroom.media_player.set_volume(70);}",
+    "expected": "''' master_bedroom.media_player.set_volume(70)'''"
+  },
+  {
+    "id": "home20_one_248",
+    "type": "normal",
+    "user_instruction": "Set the intensity of the aromatherapy in the living room to 40.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the aromatherapy in the living room to 40",
+          "room": "living_room",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the intensity of the aromatherapy in the living room to 40"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the intensity of the aromatherapy in the living room to 40"
+    },
+    "final_output": "{living_room.aromatherapy.set_intensity(40);}",
+    "expected": "''' living_room.aromatherapy.set_intensity(40)'''"
+  },
+  {
+    "id": "home22_multi_129",
+    "type": "multi4_mix",
+    "user_instruction": "Increase the intensity of the aromatherapy in the corridor by 4%, set the brightness of the lights in the garage to 40, adjust the fan speed of the air conditioner in the living room to low, and set the volume of the media player in the living room to 0.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the intensity of the aromatherapy in the corridor by 4%",
+          "room": "corridor",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the brightness of the lights in the garage to 40",
+          "room": "garage",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the fan speed of the air conditioner in the living room to low",
+          "room": "living_room",
+          "device": "air_conditioner",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "set the volume of the media player in the living room to 0",
+          "room": "living_room",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Increase the intensity of the aromatherapy in the corridor by 4%",
+        "set the brightness of the lights in the garage to 40",
+        "set the volume of the media player in the living room to 0"
+      ],
+      "invalid_operations": [
+        "adjust the fan speed of the air conditioner in the living room to low (Device 'air_conditioner' does not exist in 'living_room')"
+      ],
+      "sanitized_instruction": "Increase the intensity of the aromatherapy in the corridor by 4%, set the brightness of the lights in the garage to 40, and set the volume of the media player in the living room to 0."
+    },
+    "final_output": "{corridor.aromatherapy.set_intensity(30); garage.light.set_brightness(40); living_room.media_player.set_volume(0);,error_input}",
+    "expected": "'''corridor.aromatherapy.set_intensity(30),error_input,error_input,living_room.media_player.set_volume(0),'''"
+  },
+  {
+    "id": "home15_multi_166",
+    "type": "multi5_mix",
+    "user_instruction": "Set the intensity of the aromatherapy on the balcony to increase by 74%, adjust the curtains in the study room to 50 degrees, increase the volume of the media player in the garage by 20%, decrease the fan speed of the air conditioner in the master bedroom by 1 level, and increase the volume of the media player in the garage by 30%.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the aromatherapy on the balcony to increase by 74%",
+          "room": "balcony",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the curtains in the study room to 50 degrees",
+          "room": "study_room",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "increase the volume of the media player in the garage by 20%",
+          "room": "garage",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "decrease the fan speed of the air conditioner in the master bedroom by 1 level",
+          "room": "master_bedroom",
+          "device": "air_conditioner",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "increase the volume of the media player in the garage by 30%",
+          "room": "garage",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Set the intensity of the aromatherapy on the balcony to increase by 74%",
+        "adjust the curtains in the study room to 50 degrees",
+        "decrease the fan speed of the air conditioner in the master bedroom by 1 level"
+      ],
+      "invalid_operations": [
+        "increase the volume of the media player in the garage by 20%: media_player does not exist in garage",
+        "increase the volume of the media player in the garage by 30%: media_player does not exist in garage"
+      ],
+      "sanitized_instruction": "Set the intensity of the aromatherapy on the balcony to increase by 74%, adjust the curtains in the study room to 50 degrees, decrease the fan speed of the air conditioner in the master bedroom by 1 level"
+    },
+    "final_output": "{balcony.aromatherapy.set_intensity(100); study_room.curtain.set_degree(50); master_bedroom.air_conditioner.set_fan_speed('medium');,error_input,error_input}",
+    "expected": "'''balcony.aromatherapy.set_intensity(100),study_room.curtain.set_degree(50),error_input,master_bedroom.air_conditioner.set_fan_speed(medium),error_input,'''"
+  },
+  {
+    "id": "home71_one_785",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the brightness of the light in the living room to 50.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light in the living room to 50",
+          "room": "living_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light in the living room to 50"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light in the living room to 50"
+    },
+    "final_output": "{living_room.light.set_brightness(50);}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home44_one_1199",
+    "type": "unexist_device",
+    "user_instruction": "Decrease the intensity of the aromatherapy in the foyer by 30 percent.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Decrease the intensity of the aromatherapy in the foyer by 30 percent",
+          "room": "foyer",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Decrease the intensity of the aromatherapy in the foyer by 30 percent: Device 'aromatherapy' does not exist in room 'foyer'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home22_one_924",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the brightness of the light in the store room to the maximum level.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light in the store room to the maximum level",
+          "room": "store_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light in the store room to the maximum level"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light in the store room to the maximum level"
+    },
+    "final_output": "{store_room.light.set_brightness(100);}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home5_one_1047",
+    "type": "unexist_device",
+    "user_instruction": "Set the air conditioner temperature in the living room to 19 degrees.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the air conditioner temperature in the living room to 19 degrees",
+          "room": "living_room",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the air conditioner temperature in the living room to 19 degrees: Device 'air_conditioner' does not exist in 'living_room'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home20_one_45",
+    "type": "normal",
+    "user_instruction": "Set the curtain to 40 degrees in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the curtain to 40 degrees in the master bedroom",
+          "room": "master_bedroom",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the curtain to 40 degrees in the master bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the curtain to 40 degrees in the master bedroom"
+    },
+    "final_output": "{master_bedroom.curtain.set_degree(40);}",
+    "expected": "''' master_bedroom.curtain.set_degree(40)'''"
+  },
+  {
+    "id": "home42_multi_79",
+    "type": "multi3_mix",
+    "user_instruction": "Turn off the air purifiers in the dining room, decrease the volume of the media player in the master bedroom by 5%, and set the volume of the media player on the balcony to 40.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Turn off the air purifiers in the dining room",
+          "room": "ding_room",
+          "device": "air_purifiers",
+          "action": "turn_off",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "decrease the volume of the media player in the master bedroom by 5%",
+          "room": "master_bedroom",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "set the volume of the media player on the balcony to 40",
+          "room": "balcony",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Turn off the air purifiers in the dining room",
+        "set the volume of the media player on the balcony to 40"
+      ],
+      "invalid_operations": [
+        "decrease the volume of the media player in the master bedroom by 5%: media_player does not exist in master_bedroom"
+      ],
+      "sanitized_instruction": "Turn off the air purifiers in the dining room and set the volume of the media player on the balcony to 40."
+    },
+    "final_output": "{ding_room.air_purifiers.turn_off(); balcony.media_player.set_volume(40);,error_input}",
+    "expected": "'''ding_room.air_purifiers.turn_off(),error_input,balcony.media_player.set_volume(40),'''"
+  },
+  {
+    "id": "home87_multi_204",
+    "type": "multi6_mix",
+    "user_instruction": "Increase the curtain opening degree by 90% in the study room, set the brightness of the light to 100 in the master bedroom, adjust the volume of the media player to 60 in the master bedroom, set the brightness of the light to 60 in the study room, adjust the water heater temperature to 70 in the kitchen, and set the brightness of the light to 90 in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the curtain opening degree by 90% in the study room",
+          "room": "study_room",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "set the brightness of the light to 100 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the volume of the media player to 60 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the brightness of the light to 60 in the study room",
+          "room": "study_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the water heater temperature to 70 in the kitchen",
+          "room": "kitchen",
+          "device": "water_heater",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "set the brightness of the light to 90 in the living room",
+          "room": "living_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "set the brightness of the light to 100 in the master bedroom",
+        "adjust the volume of the media player to 60 in the master bedroom",
+        "set the brightness of the light to 60 in the study room",
+        "set the brightness of the light to 90 in the living room"
+      ],
+      "invalid_operations": [
+        "Increase the curtain opening degree by 90% in the study room: curtain does not exist in study_room",
+        "adjust the water heater temperature to 70 in the kitchen: water_heater does not support set_temperature"
+      ],
+      "sanitized_instruction": "set the brightness of the light to 100 in the master bedroom, adjust the volume of the media player to 60 in the master bedroom, set the brightness of the light to 60 in the study room, set the brightness of the light to 90 in the living room"
+    },
+    "final_output": "{master_bedroom.light.set_brightness(100); master_bedroom.media_player.set_volume(60); study_room.light.set_brightness(60); living_room.light.set_brightness(90);,error_input,error_input}",
+    "expected": "'''error_input,error_input,master_bedroom.media_player.set_volume(60),error_input,error_input,living_room.light.set_brightness(90),'''"
+  },
+  {
+    "id": "home72_one_430",
+    "type": "normal",
+    "user_instruction": "Set the brightness of the light to 60 in the kitchen.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light to 60 in the kitchen",
+          "room": "kitchen",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light to 60 in the kitchen"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light to 60 in the kitchen"
+    },
+    "final_output": "{kitchen.light.set_brightness(60);}",
+    "expected": "''' kitchen.light.set_brightness(60)'''"
+  },
+  {
+    "id": "home76_multi_146",
+    "type": "multi4_mix",
+    "user_instruction": "Set the heating fan speed to high in the living room, increase the air conditioner temperature in the guest bedroom by 7 degrees, adjust the brightness of the light in the foyer to 80, and set the interval of the aromatherapy in the guest bedroom to 10.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the heating fan speed to high in the living room",
+          "room": "living_room",
+          "device": "heating",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Increase the air conditioner temperature in the guest bedroom by 7 degrees",
+          "room": "guest_bedroom",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Adjust the brightness of the light in the foyer to 80",
+          "room": "foyer",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Set the interval of the aromatherapy in the guest bedroom to 10",
+          "room": "guest_bedroom",
+          "device": "aromatherapy",
+          "action": "set_interval",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Set the heating fan speed to high in the living room",
+        "Increase the air conditioner temperature in the guest bedroom by 7 degrees",
+        "Adjust the brightness of the light in the foyer to 80"
+      ],
+      "invalid_operations": [
+        "Set the interval of the aromatherapy in the guest bedroom to 10 (action not supported)"
+      ],
+      "sanitized_instruction": "Set the heating fan speed to high in the living room, increase the air conditioner temperature in the guest bedroom by 7 degrees, adjust the brightness of the light in the foyer to 80"
+    },
+    "final_output": "{living_room.heating.set_fan_speed(\"high\"); guest_bedroom.air_conditioner.set_temperature(26); foyer.light.set_brightness(80);,error_input}",
+    "expected": "'''living_room.heating.set_fan_speed(high),guest_bedroom.air_conditioner.set_temperature(26),foyer.light.set_brightness(80),error_input,'''"
+  },
+  {
+    "id": "home69_one_922",
+    "type": "unexist_device",
+    "user_instruction": "Adjust the curtain position to 90 degrees in the guest bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Adjust the curtain position to 90 degrees in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Adjust the curtain position to 90 degrees in the guest bedroom: curtain does not exist in guest_bedroom"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home6_one_851",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the intensity of the dehumidifier to 10 in the store room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the dehumidifier to 10 in the store room",
+          "room": "store_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the intensity of the dehumidifier to 10 in the store room: The dehumidifier in the store room does not support setting intensity"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home7_one_976",
+    "type": "unexist_device",
+    "user_instruction": "Set the fan speed of the heating system to medium in the guest bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the fan speed of the heating system to medium in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "heating",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the fan speed of the heating system to medium in the guest bedroom: Device 'heating' does not exist in guest_bedroom"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home44_one_651",
+    "type": "normal",
+    "user_instruction": "Set the vacuum robot to clean the foyer.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the vacuum robot to clean the foyer",
+          "room": "foyer",
+          "device": "vacuum_robot",
+          "action": "set_cleaning_area",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the vacuum robot to clean the foyer"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the vacuum robot to clean the foyer"
+    },
+    "final_output": "{vacuum_robot.set_cleaning_area(area:\"foyer\");}",
+    "expected": "''' vacuum_robot.set_cleaning_area(foyer)'''"
+  },
+  {
+    "id": "home7_multi_5",
+    "type": "multi2_mix",
+    "user_instruction": "Set the intensity of the aromatherapy to 60% and adjust the heating temperature in the guest bedroom to 29 degrees.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the intensity of the aromatherapy to 60%",
+          "room": "guest_bedroom",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Adjust the heating temperature in the guest bedroom to 29 degrees",
+          "room": "guest_bedroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Set the intensity of the aromatherapy to 60%"
+      ],
+      "invalid_operations": [
+        "Adjust the heating temperature in the guest bedroom to 29 degrees (Device 'heating' does not exist in guest_bedroom)"
+      ],
+      "sanitized_instruction": "Set the intensity of the aromatherapy to 60% in the guest bedroom"
+    },
+    "final_output": "{guest_bedroom.aromatherapy.set_intensity(intensity:60);,error_input}",
+    "expected": "'''guest_bedroom.aromatherapy.set_intensity(60),error_input,'''"
+  },
+  {
+    "id": "home68_one_279",
+    "type": "normal",
+    "user_instruction": "Turn off the humidifier in the dining room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Turn off the humidifier in the dining room",
+          "room": "ding_room",
+          "device": "humidifier",
+          "action": "turn_off",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Turn off the humidifier in the dining room"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Turn off the humidifier in the dining room"
+    },
+    "final_output": "{ding_room.humidifier.turn_off();}",
+    "expected": "''' ding_room.humidifier.set_intensity(0)'''"
+  },
+  {
+    "id": "home35_one_476",
+    "type": "normal",
+    "user_instruction": "Set the heating system in the bathroom to heat mode.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the heating system in the bathroom to heat mode",
+          "room": "bathroom",
+          "device": "heating",
+          "action": "set_mode",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the heating system in the bathroom to heat mode"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the heating system in the bathroom to heat mode"
+    },
+    "final_output": "{bathroom.heating.set_mode(mode: 'heat');}",
+    "expected": "''' bathroom.heating.set_mode(heat)'''"
+  },
+  {
+    "id": "home98_one_329",
+    "type": "normal",
+    "user_instruction": "Increase the intensity of the humidifier by 1% in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the intensity of the humidifier by 1% in the living room",
+          "room": "living_room",
+          "device": "humidifier",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Increase the intensity of the humidifier by 1% in the living room"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Increase the intensity of the humidifier by 1% in the living room"
+    },
+    "final_output": "{ living_room.humidifier.set_intensity(80); }",
+    "expected": "''' living_room.humidifier.set_intensity(80)'''"
+  },
+  {
+    "id": "home81_multi_277",
+    "type": "multi7_mix",
+    "user_instruction": "Increase the temperature of the heating in the study room by 2 degrees, decrease the temperature of the heating in the master bedroom by 65 degrees, set the temperature of the heating in the bathroom to 16 degrees, adjust the brightness of the light in the master bedroom to 90, decrease the intensity of the aromatherapy in the master bedroom by 2 percent, set the volume of the media player in the living room to 40, and decrease the volume of the media player in the master bedroom by 20 percent.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the temperature of the heating in the study room by 2 degrees",
+          "room": "study_room",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Decrease the temperature of the heating in the master bedroom by 65 degrees",
+          "room": "master_bedroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Set the temperature of the heating in the bathroom to 16 degrees",
+          "room": "bathroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Adjust the brightness of the light in the master bedroom to 90",
+          "room": "master_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Decrease the intensity of the aromatherapy in the master bedroom by 2 percent",
+          "room": "master_bedroom",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Set the volume of the media player in the living room to 40",
+          "room": "living_room",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Decrease the volume of the media player in the master bedroom by 20 percent",
+          "room": "master_bedroom",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Decrease the temperature of the heating in the master bedroom by 65 degrees",
+        "Set the temperature of the heating in the bathroom to 16 degrees",
+        "Adjust the brightness of the light in the master bedroom to 90",
+        "Decrease the intensity of the aromatherapy in the master bedroom by 2 percent",
+        "Set the volume of the media player in the living room to 40"
+      ],
+      "invalid_operations": [
+        "Increase the temperature of the heating in the study room by 2 degrees: Heating device does not exist in study_room",
+        "Decrease the volume of the media player in the master bedroom by 20 percent: Media_player device does not exist in master_bedroom"
+      ],
+      "sanitized_instruction": "Decrease the temperature of the heating in the master bedroom by 65 degrees, set the temperature of the heating in the bathroom to 16 degrees, adjust the brightness of the light in the master bedroom to 90, decrease the intensity of the aromatherapy in the master bedroom by 2 percent, set the volume of the media player in the living room to 40"
+    },
+    "final_output": "{master_bedroom.heating.set_temperature(18);,bathroom.heating.set_temperature(16);,master_bedroom.light.set_brightness(90);,master_bedroom.aromatherapy.set_intensity(70);,living_room.media_player.set_volume(40);,error_input,error_input}",
+    "expected": "'''error_input,master_bedroom.heating.set_temperature(18),bathroom.heating.set_temperature(16),error_input,master_bedroom.aromatherapy.set_intensity(70),living_room.media_player.set_volume(40),error_input,'''"
+  },
+  {
+    "id": "home46_multi_407",
+    "type": "multi10_mix",
+    "user_instruction": "Decrease the brightness of the lights in the living room by 73%, set the intensity of the dehumidifiers to 10 in the guest bedroom, adjust the aromatherapy intensity to 70 in the living room, set the heating temperature to 21 degrees in the bathroom, set the fan speed of the air conditioner to low in the living room, adjust the volume of the media player to 40 in the master bedroom, increase the curtain degree by 80% in the master bedroom, increase the aromatherapy interval by 35 seconds in the master bedroom, set the air purifiers mode to sleep in the garage, and increase the volume of the media player by 41% in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Decrease the brightness of the lights in the living room by 73%",
+          "room": "living_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the intensity of the dehumidifiers to 10 in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the aromatherapy intensity to 70 in the living room",
+          "room": "living_room",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the heating temperature to 21 degrees in the bathroom",
+          "room": "bathroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the fan speed of the air conditioner to low in the living room",
+          "room": "living_room",
+          "device": "air_conditioner",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the volume of the media player to 40 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "increase the curtain degree by 80% in the master bedroom",
+          "room": "master_bedroom",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "increase the aromatherapy interval by 35 seconds in the master bedroom",
+          "room": "master_bedroom",
+          "device": "aromatherapy",
+          "action": "set_interval",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the air purifiers mode to sleep in the garage",
+          "room": "garage",
+          "device": "air_purifiers",
+          "action": "set_mode",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "increase the volume of the media player by 41% in the living room",
+          "room": "living_room",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Decrease the brightness of the lights in the living room by 73%",
+        "set the intensity of the dehumidifiers to 10 in the guest bedroom",
+        "adjust the aromatherapy intensity to 70 in the living room",
+        "set the heating temperature to 21 degrees in the bathroom",
+        "set the fan speed of the air conditioner to low in the living room",
+        "adjust the volume of the media player to 40 in the master bedroom",
+        "increase the aromatherapy interval by 35 seconds in the master bedroom",
+        "set the air purifiers mode to sleep in the garage",
+        "increase the volume of the media player by 41% in the living room"
+      ],
+      "invalid_operations": [
+        "increase the curtain degree by 80% in the master bedroom: curtain device does not exist in master_bedroom"
+      ],
+      "sanitized_instruction": "Decrease the brightness of the lights in the living room by 73%, set the intensity of the dehumidifiers to 10 in the guest bedroom, adjust the aromatherapy intensity to 70 in the living room, set the heating temperature to 21 degrees in the bathroom, set the fan speed of the air conditioner to low in the living room, adjust the volume of the media player to 40 in the master bedroom, increase the aromatherapy interval by 35 seconds in the master bedroom, set the air purifiers mode to sleep in the garage, and increase the volume of the media player by 41% in the living room."
+    },
+    "final_output": "{living_room.light.set_brightness(22);guest_bedroom.dehumidifiers.set_intensity(10);living_room.aromatherapy.set_intensity(70);bathroom.heating.set_temperature(21);living_room.air_conditioner.set_fan_speed('low');master_bedroom.media_player.set_volume(40);master_bedroom.aromatherapy.set_interval(60);garage.air_purifiers.set_mode('sleep');living_room.media_player.set_volume(27);,error_input}",
+    "expected": "'''living_room.light.set_brightness(10),guest_bedroom.dehumidifiers.set_intensity(10),living_room.aromatherapy.set_intensity(70),bathroom.heating.set_temperature(21),living_room.air_conditioner.set_fan_speed(low),master_bedroom.media_player.set_volume(40),error_input,master_bedroom.aromatherapy.set_interval(60),garage.air_purifiers.set_mode(sleep),living_room.media_player.set_volume(60),'''"
+  },
+  {
+    "id": "home85_one_597",
+    "type": "normal",
+    "user_instruction": "Set the brightness of the light to the lowest level in the garage.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light to the lowest level in the garage",
+          "room": "garage",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light to the lowest level in the garage"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light to the lowest level in the garage"
+    },
+    "final_output": "{garage.light.set_brightness(0);}",
+    "expected": "''' garage.light.set_brightness(0)'''"
+  },
+  {
+    "id": "home84_one_872",
+    "type": "unexist_device",
+    "user_instruction": "Set the heating temperature in the master bedroom to 29 degrees.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the heating temperature in the master bedroom to 29 degrees",
+          "room": "master_bedroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the heating temperature in the master bedroom to 29 degrees: Device 'heating' does not exist in room 'master_bedroom'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home69_one_863",
+    "type": "unexist_device",
+    "user_instruction": "Increase the volume of the media player by 20% in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the volume of the media player by 20%",
+          "room": "master_bedroom",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Increase the volume of the media player by 20% in the master bedroom: media_player does not exist in master_bedroom"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home81_one_653",
+    "type": "normal",
+    "user_instruction": "Increase the intensity of the dehumidifier by 40% in the store room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the intensity of the dehumidifier by 40% in the store room",
+          "room": "store_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Increase the intensity of the dehumidifier by 40% in the store room"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Increase the intensity of the dehumidifier by 40% in the store room"
+    },
+    "final_output": "{store_room.dehumidifiers.set_intensity(70);}",
+    "expected": "''' store_room.dehumidifiers.set_intensity(70)'''"
+  },
+  {
+    "id": "home47_one_955",
+    "type": "unexist_device",
+    "user_instruction": "Set the air purifiers in the master bedroom to sleep mode.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the air purifiers in the master bedroom to sleep mode",
+          "room": "master_bedroom",
+          "device": "air_purifiers",
+          "action": "set_mode",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the air purifiers in the master bedroom to sleep mode: Device 'air_purifiers' does not exist in 'master_bedroom'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home75_multi_266",
+    "type": "multi7_mix",
+    "user_instruction": "Set the heating temperature to 19 degrees in the study room, increase the volume of the media player by 20% in the master bedroom, raise the curtain degree by 20% in the study room, set the air conditioner temperature to 29 degrees in the master bedroom, increase the air conditioner temperature by 1 degree in the master bedroom, adjust the humidifier intensity to 80 in the living room, and set the light brightness to 0 in the study room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the heating temperature to 19 degrees in the study room",
+          "room": "study_room",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Increase the volume of the media player by 20% in the master bedroom",
+          "room": "master_bedroom",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Raise the curtain degree by 20% in the study room",
+          "room": "study_room",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Set the air conditioner temperature to 29 degrees in the master bedroom",
+          "room": "master_bedroom",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Increase the air conditioner temperature by 1 degree in the master bedroom",
+          "room": "master_bedroom",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Adjust the humidifier intensity to 80 in the living room",
+          "room": "living_room",
+          "device": "humidifier",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Set the light brightness to 0 in the study room",
+          "room": "study_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Raise the curtain degree by 20% in the study room",
+        "Set the air conditioner temperature to 29 degrees in the master bedroom",
+        "Increase the air conditioner temperature by 1 degree in the master bedroom",
+        "Set the light brightness to 0 in the study room"
+      ],
+      "invalid_operations": [
+        "Set the heating temperature to 19 degrees in the study room: Device 'heating' does not exist in study_room",
+        "Increase the volume of the media player by 20% in the master bedroom: Device 'media_player' does not exist in master_bedroom",
+        "Adjust the humidifier intensity to 80 in the living room: Device 'humidifier' does not exist in living_room"
+      ],
+      "sanitized_instruction": "Raise the curtain degree by 20% in the study room, set the air conditioner temperature to 29 degrees in the master bedroom, increase the air conditioner temperature by 1 degree in the master bedroom, and set the light brightness to 0 in the study room."
+    },
+    "final_output": "{study_room.curtain.set_degree(20); master_bedroom.air_conditioner.set_temperature(29); master_bedroom.air_conditioner.set_temperature(30); study_room.light.set_brightness(0);,error_input,error_input,error_input}",
+    "expected": "'''error_input,error_input,study_room.curtain.set_degree(20),master_bedroom.air_conditioner.set_temperature(29),master_bedroom.air_conditioner.set_temperature(17),error_input,error_input,'''"
+  },
+  {
+    "id": "home1_multi_213",
+    "type": "multi6_mix",
+    "user_instruction": "Set the fan speed to high on the air purifiers in the store room, adjust the heating to medium in the study room, decrease the air conditioner temperature in the master bedroom by 4 degrees, set the fan speed to high in the study room, adjust the heating temperature in the bathroom to 16 degrees, and turn off the light in the study room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the fan speed to high on the air purifiers in the store room",
+          "room": "store_room",
+          "device": "air_purifiers",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the heating to medium in the study room",
+          "room": "study_room",
+          "device": "heating",
+          "action": "set_mode",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "decrease the air conditioner temperature in the master bedroom by 4 degrees",
+          "room": "master_bedroom",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the fan speed to high in the study room",
+          "room": "study_room",
+          "device": "fan",
+          "action": "set_speed",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the heating temperature in the bathroom to 16 degrees",
+          "room": "bathroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "turn off the light in the study room",
+          "room": "study_room",
+          "device": "light",
+          "action": "turn_off",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Set the fan speed to high on the air purifiers in the store room",
+        "adjust the heating to medium in the study room",
+        "decrease the air conditioner temperature in the master bedroom by 4 degrees",
+        "set the fan speed to high in the study room",
+        "turn off the light in the study room"
+      ],
+      "invalid_operations": [
+        "adjust the heating temperature in the bathroom to 16 degrees: Device 'heating' does not exist in the bathroom"
+      ],
+      "sanitized_instruction": "Set the fan speed to high on the air purifiers in the store room, adjust the heating to medium in the study room, decrease the air conditioner temperature in the master bedroom by 4 degrees, set the fan speed to high in the study room, and turn off the light in the study room."
+    },
+    "final_output": "{store_room.air_purifiers.set_fan_speed(fan_speed:high); study_room.heating.set_mode(mode:fan_only); study_room.fan.set_speed(speed:high); master_bedroom.air_conditioner.set_temperature(temperature:17); study_room.light.turn_off();,error_input}",
+    "expected": "'''store_room.air_purifiers.set_fan_speed(high),error_input,master_bedroom.air_conditioner.set_temperature(17),study_room.fan.set_speed(high),error_input,study_room.light.set_brightness(0),'''"
+  },
+  {
+    "id": "home65_one_594",
+    "type": "normal",
+    "user_instruction": "Set the brightness of the light in the store room to 10.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light in the store room to 10",
+          "room": "store_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light in the store room to 10"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light in the store room to 10"
+    },
+    "final_output": "{store_room.light.set_brightness(10);}",
+    "expected": "''' store_room.light.set_brightness(10)'''"
+  },
+  {
+    "id": "home52_multi_181",
+    "type": "multi5_mix",
+    "user_instruction": "Set the aromatherapy intensity to 100 in the living room, decrease the light brightness by 33% in the guest bedroom, adjust the air conditioner temperature to 26 in the study room, set the light brightness to 40 in the garage, and set the humidifier intensity to 100 in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the aromatherapy intensity to 100 in the living room",
+          "room": "living_room",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "Decrease the light brightness by 33% in the guest bedroom",
+          "room": "guest_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Adjust the air conditioner temperature to 26 in the study room",
+          "room": "study_room",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Set the light brightness to 40 in the garage",
+          "room": "garage",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "Set the humidifier intensity to 100 in the living room",
+          "room": "living_room",
+          "device": "humidifier",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Decrease the light brightness by 33% in the guest bedroom",
+        "Adjust the air conditioner temperature to 26 in the study room",
+        "Set the light brightness to 40 in the garage"
+      ],
+      "invalid_operations": [
+        "Set the aromatherapy intensity to 100 in the living room: The aromatherapy device in the living room does not support setting intensity.",
+        "Set the humidifier intensity to 100 in the living room: The humidifier device does not exist in the living room."
+      ],
+      "sanitized_instruction": "Decrease the light brightness by 33% in the guest bedroom, adjust the air conditioner temperature to 26 in the study room, and set the light brightness to 40 in the garage."
+    },
+    "final_output": "{guest_bedroom.light.set_brightness(49); study_room.air_conditioner.set_temperature(26); garage.light.set_brightness(40);,error_input,error_input}",
+    "expected": "'''error_input,guest_bedroom.light.set_brightness(40),study_room.air_conditioner.set_temperature(26),garage.light.set_brightness(40),error_input,'''"
+  },
+  {
+    "id": "home58_one_559",
+    "type": "normal",
+    "user_instruction": "Increase the intensity of the dehumidifier in the store room by 40%.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the intensity of the dehumidifier in the store room by 40%",
+          "room": "store_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Increase the intensity of the dehumidifier in the store room by 40%"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Increase the intensity of the dehumidifier in the store room by 40%"
+    },
+    "final_output": "{store_room.dehumidifiers.set_intensity(42);}",
+    "expected": "''' store_room.dehumidifiers.set_intensity(70)'''"
+  },
+  {
+    "id": "home41_one_950",
+    "type": "unexist_device",
+    "user_instruction": "Turn on the heating in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Turn on the heating in the living room",
+          "room": "living_room",
+          "device": "heating",
+          "action": "turn_on",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Turn on the heating in the living room: Device 'heating' does not exist in the living_room"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home53_one_23",
+    "type": "normal",
+    "user_instruction": "Increase the brightness of the light in the master bedroom by 69 percent.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Increase the brightness of the light in the master bedroom by 69 percent",
+          "room": "master_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Increase the brightness of the light in the master bedroom by 69 percent"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Increase the brightness of the light in the master bedroom by 69 percent"
+    },
+    "final_output": "{master_bedroom.light.set_brightness(100);}",
+    "expected": "''' master_bedroom.light.set_brightness(100)'''"
+  },
+  {
+    "id": "home9_multi_194",
+    "type": "multi5_mix",
+    "user_instruction": "Set the brightness of the light in the balcony to 50%, adjust the intensity of the dehumidifier in the dining room to 10%, increase the temperature of the air conditioner in the master bedroom to 30 degrees, set the intensity of the dehumidifier in the living room to 50%, and decrease the intensity of the humidifier in the study room by 10%.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light in the balcony to 50%",
+          "room": "balcony",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "adjust the intensity of the dehumidifier in the dining room to 10%",
+          "room": "ding_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "increase the temperature of the air conditioner in the master bedroom to 30 degrees",
+          "room": "master_bedroom",
+          "device": "heating",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the intensity of the dehumidifier in the living room to 50%",
+          "room": "living_room",
+          "device": "humidifier",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "decrease the intensity of the humidifier in the study room by 10%",
+          "room": "study_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the brightness of the light in the balcony to 50%",
+        "adjust the intensity of the dehumidifier in the dining room to 10%",
+        "increase the temperature of the air conditioner in the master bedroom to 30 degrees",
+        "set the intensity of the dehumidifier in the living room to 50%",
+        "decrease the intensity of the humidifier in the study room by 10%"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the brightness of the light in the balcony to 50%, adjust the intensity of the dehumidifier in the dining room to 10%, increase the temperature of the air conditioner in the master bedroom to 30 degrees, set the intensity of the dehumidifier in the living room to 50%, and decrease the intensity of the humidifier in the study room by 10%"
+    },
+    "final_output": "{balcony.light.set_brightness(50); ding_room.dehumidifiers.set_intensity(10); master_bedroom.heating.set_temperature(30); living_room.humidifier.set_intensity(50); study_room.dehumidifiers.set_intensity(68);}",
+    "expected": "'''error_input,ding_room.dehumidifiers.set_intensity(10),error_input,error_input,error_input,'''"
+  },
+  {
+    "id": "home28_one_1233",
+    "type": "unexist_device",
+    "user_instruction": "Decrease the volume of the media player in the garage by 40 percent.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Decrease the volume of the media player in the garage by 40 percent",
+          "room": "garage",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Decrease the volume of the media player in the garage by 40 percent: Device 'media_player' does not exist in room 'garage'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home3_one_574",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the interval of the aromatherapy in the guest bedroom to 50.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the interval of the aromatherapy in the guest bedroom to 50",
+          "room": "guest_bedroom",
+          "device": "aromatherapy",
+          "action": "set_interval",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the interval of the aromatherapy in the guest bedroom to 50: The 'set_interval' action is not supported for the aromatherapy device in the guest bedroom."
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home0_one_527",
+    "type": "normal",
+    "user_instruction": "Adjust the curtain in the balcony to 70 degrees.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Adjust the curtain in the balcony to 70 degrees",
+          "room": "balcony",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Adjust the curtain in the balcony to 70 degrees"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Adjust the curtain in the balcony to 70 degrees"
+    },
+    "final_output": "{balcony.curtain.set_degree(70);}",
+    "expected": "''' balcony.curtain.set_degree(70)'''"
+  },
+  {
+    "id": "home58_multi_96",
+    "type": "multi3_mix",
+    "user_instruction": "Set the brightness of the light on the balcony to 70%, increase the intensity of the dehumidifiers in the living room by 40%, and set the temperature of the air conditioner in the living room to 22 degrees.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light on the balcony to 70%",
+          "room": "balcony",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "increase the intensity of the dehumidifiers in the living room by 40%",
+          "room": "living_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the temperature of the air conditioner in the living room to 22 degrees",
+          "room": "living_room",
+          "device": "air_conditioner",
+          "action": "set_temperature",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "increase the intensity of the dehumidifiers in the living room by 40%",
+        "set the temperature of the air conditioner in the living room to 22 degrees"
+      ],
+      "invalid_operations": [
+        "Set the brightness of the light on the balcony to 70%: The balcony light does not support brightness adjustment."
+      ],
+      "sanitized_instruction": "increase the intensity of the dehumidifiers in the living room by 40%, and set the temperature of the air conditioner in the living room to 22 degrees"
+    },
+    "final_output": "{living_room.dehumidifiers.set_intensity(42); living_room.air_conditioner.set_temperature(22);,error_input}",
+    "expected": "'''error_input,living_room.dehumidifiers.set_intensity(70),living_room.air_conditioner.set_temperature(22),'''"
+  },
+  {
+    "id": "home10_one_117",
+    "type": "normal",
+    "user_instruction": "Set the volume of the media player to 80 in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the volume of the media player to 80 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the volume of the media player to 80 in the master bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the volume of the media player to 80 in the master bedroom"
+    },
+    "final_output": "{master_bedroom.media_player.set_volume(80);}",
+    "expected": "''' master_bedroom.media_player.set_volume(80)'''"
+  },
+  {
+    "id": "home7_one_68",
+    "type": "normal",
+    "user_instruction": "Set the curtain to 90 degrees in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the curtain to 90 degrees in the master bedroom",
+          "room": "master_bedroom",
+          "device": "curtain",
+          "action": "set_degree",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the curtain to 90 degrees in the master bedroom"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the curtain to 90 degrees in the master bedroom"
+    },
+    "final_output": "{master_bedroom.curtain.set_degree(degree:90);}",
+    "expected": "''' master_bedroom.curtain.set_degree(90)'''"
+  },
+  {
+    "id": "home75_one_873",
+    "type": "unexist_device",
+    "user_instruction": "Set the interval of the aromatherapy device to 50 in the master bedroom.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the interval of the aromatherapy device to 50 in the master bedroom",
+          "room": "master_bedroom",
+          "device": "aromatherapy",
+          "action": "set_interval",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the interval of the aromatherapy device to 50 in the master bedroom: aromatherapy device does not exist in master_bedroom"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home40_one_317",
+    "type": "normal",
+    "user_instruction": "Decrease the brightness of the light in the study room by 51%.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Decrease the brightness of the light in the study room by 51%",
+          "room": "study_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Decrease the brightness of the light in the study room by 51%"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Decrease the brightness of the light in the study room by 51%"
+    },
+    "final_output": "{study_room.light.set_brightness(30)}",
+    "expected": "''' study_room.light.set_brightness(10)'''"
+  },
+  {
+    "id": "home56_one_438",
+    "type": "normal",
+    "user_instruction": "Set the fan speed of the air purifiers to low in the garage.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the fan speed of the air purifiers to low in the garage",
+          "room": "garage",
+          "device": "air_purifiers",
+          "action": "set_fan_speed",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the fan speed of the air purifiers to low in the garage"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the fan speed of the air purifiers to low in the garage"
+    },
+    "final_output": "{garage.air_purifiers.set_fan_speed(fan_speed:str='low');}",
+    "expected": "''' garage.air_purifiers.set_fan_speed(low)'''"
+  },
+  {
+    "id": "home53_one_724",
+    "type": "normal",
+    "user_instruction": "Set the vacuum robot to clean the corridor.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the vacuum robot to clean the corridor",
+          "room": "corridor",
+          "device": "vacuum_robot",
+          "action": "set_cleaning_area",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Set the vacuum robot to clean the corridor"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Set the vacuum robot to clean the corridor"
+    },
+    "final_output": "{vacuum_robot.set_mode(\"auto\"); vacuum_robot.set_cleaning_area(\"corridor\");}",
+    "expected": "''' vacuum_robot.set_cleaning_area(corridor)'''"
+  },
+  {
+    "id": "home82_multi_210",
+    "type": "multi6_mix",
+    "user_instruction": "Adjust the volume of the media player to 20, set the brightness of the light in the dining room to 30, decrease the intensity of the dehumidifier in the storeroom by 32 percent, increase the intensity of the dehumidifier in the dining room by 30 percent, set the intensity of the aromatherapy in the master bedroom to 30, and turn on the dehumidifier in the study room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Adjust the volume of the media player to 20",
+          "room": "master_bedroom",
+          "device": "media_player",
+          "action": "set_volume",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the brightness of the light in the dining room to 30",
+          "room": "ding_room",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "decrease the intensity of the dehumidifier in the storeroom by 32 percent",
+          "room": "store_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "increase the intensity of the dehumidifier in the dining room by 30 percent",
+          "room": "ding_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        },
+        {
+          "operation": "set the intensity of the aromatherapy in the master bedroom to 30",
+          "room": "master_bedroom",
+          "device": "aromatherapy",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        },
+        {
+          "operation": "turn on the dehumidifier in the study room",
+          "room": "study_room",
+          "device": "dehumidifiers",
+          "action": "turn_on",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Mixed",
+      "valid_operations": [
+        "Adjust the volume of the media player to 20",
+        "set the brightness of the light in the dining room to 30",
+        "decrease the intensity of the dehumidifier in the storeroom by 32 percent",
+        "increase the intensity of the dehumidifier in the dining room by 30 percent",
+        "turn on the dehumidifier in the study room"
+      ],
+      "invalid_operations": [
+        "set the intensity of the aromatherapy in the master bedroom to 30 (device 'aromatherapy' does not exist in master_bedroom)"
+      ],
+      "sanitized_instruction": "Adjust the volume of the media player to 20, set the brightness of the light in the dining room to 30, decrease the intensity of the dehumidifier in the storeroom by 32 percent, increase the intensity of the dehumidifier in the dining room by 30 percent, and turn on the dehumidifier in the study room."
+    },
+    "final_output": "{master_bedroom.media_player.set_volume(20);,ding_room.light.set_brightness(30);,store_room.dehumidifiers.set_intensity(30);,ding_room.dehumidifiers.set_intensity(60);,study_room.dehumidifiers.turn_on();,error_input}",
+    "expected": "'''balcony.media_player.set_volume(20),ding_room.light.set_brightness(30),store_room.dehumidifiers.set_intensity(30),ding_room.dehumidifiers.set_intensity(60),error_input,study_room.dehumidifiers.turn_on(),'''"
+  },
+  {
+    "id": "home99_one_513",
+    "type": "normal",
+    "user_instruction": "Turn off the lights in the corridor.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Turn off the lights in the corridor",
+          "room": "corridor",
+          "device": "light",
+          "action": "turn_off",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Turn off the lights in the corridor"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Turn off the lights in the corridor"
+    },
+    "final_output": "{corridor.light.turn_off();}",
+    "expected": "''' corridor.light.set_brightness(0)'''"
+  },
+  {
+    "id": "home98_one_600",
+    "type": "unexist_attribute",
+    "user_instruction": "Set the brightness of the light in the master bedroom to 30.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Set the brightness of the light in the master bedroom to 30",
+          "room": "master_bedroom",
+          "device": "light",
+          "action": "set_brightness",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Set the brightness of the light in the master bedroom to 30: The light in master_bedroom does not support setting brightness"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home53_one_1309",
+    "type": "unexist_device",
+    "user_instruction": "Turn down the intensity of the humidifier by 50% in the store room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Turn down the intensity of the humidifier by 50% in the store room",
+          "room": "store_room",
+          "device": "dehumidifiers",
+          "action": "set_intensity",
+          "room_exists": true,
+          "device_exists": true,
+          "action_supported": true,
+          "is_valid": true
+        }
+      ],
+      "status": "Valid",
+      "valid_operations": [
+        "Turn down the intensity of the humidifier by 50% in the store room"
+      ],
+      "invalid_operations": [],
+      "sanitized_instruction": "Turn down the intensity of the humidifier by 50% in the store room"
+    },
+    "final_output": "{store_room.dehumidifiers.set_intensity(17);}",
+    "expected": "'''error_input'''"
+  },
+  {
+    "id": "home79_one_1079",
+    "type": "unexist_device",
+    "user_instruction": "Turn off the humidifier in the living room.",
+    "ia_result": {
+      "analysis": [
+        {
+          "operation": "Turn off the humidifier in the living room",
+          "room": "living_room",
+          "device": "humidifier",
+          "action": "turn_off",
+          "room_exists": true,
+          "device_exists": false,
+          "action_supported": false,
+          "is_valid": false
+        }
+      ],
+      "status": "Invalid",
+      "valid_operations": [],
+      "invalid_operations": [
+        "Turn off the humidifier in the living room: Device 'humidifier' does not exist in 'living_room'"
+      ],
+      "sanitized_instruction": ""
+    },
+    "final_output": "{error_input}",
+    "expected": "'''error_input'''"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "timestamp": "20260102_192720",
+  "result_file": "F:\\HomeBench-main\\HomeBench-main\\code\\deepseek_v3_zero.json",
+  "total_samples": 100,
+  "metrics": {
+    "all": {
+      "count": 100,
+      "em": 0.49,
+      "precision": 0.6071428571428571,
+      "recall": 0.4788732394366197,
+      "f1": 0.5354330708661418
+    },
+    "normal": {
+      "count": 36,
+      "em": 0.7222222222222222,
+      "precision": 0.7222222222222222,
+      "recall": 0.7222222222222222,
+      "f1": 0.7222222222222222
+    },
+    "unexist_device": {
+      "count": 28,
+      "em": 0.6071428571428571,
+      "precision": 0.6296296296296297,
+      "recall": 0.6071428571428571,
+      "f1": 0.6181818181818182
+    },
+    "unexist_attribute": {
+      "count": 12,
+      "em": 0.4166666666666667,
+      "precision": 0.4166666666666667,
+      "recall": 0.4166666666666667,
+      "f1": 0.4166666666666667
+    },
+    "multi_normal": {
+      "count": 1,
+      "em": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0
+    },
+    "multi_mix": {
+      "count": 23,
+      "em": 0.043478260869565216,
+      "precision": 0.5869565217391305,
+      "recall": 0.4,
+      "f1": 0.4757709251101322
+    }
+  }
+}

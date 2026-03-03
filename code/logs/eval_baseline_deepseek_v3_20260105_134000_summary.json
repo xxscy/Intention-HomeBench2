@@ -1,0 +1,42 @@
+{
+  "timestamp": "20260105_134000",
+  "result_file": "F:\\HomeBench-main\\HomeBench-main\\code\\results\\baseline_deepseek_v3.json",
+  "total_samples": 100,
+  "metrics": {
+    "all": {
+      "count": 100,
+      "em": 0.47,
+      "precision": 0.582089552238806,
+      "recall": 0.5492957746478874,
+      "f1": 0.5652173913043479
+    },
+    "VS": {
+      "count": 36,
+      "em": 0.6944444444444444,
+      "precision": 0.6944444444444444,
+      "recall": 0.6944444444444444,
+      "f1": 0.6944444444444444
+    },
+    "IS": {
+      "count": 40,
+      "em": 0.525,
+      "precision": 0.5,
+      "recall": 0.525,
+      "f1": 0.5121951219512195
+    },
+    "VM": {
+      "count": 1,
+      "em": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "MM": {
+      "count": 23,
+      "em": 0.0,
+      "precision": 0.5702479338842975,
+      "recall": 0.5111111111111111,
+      "f1": 0.5390624999999999
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# 忽略所有模型文件
+models/
+# 额外建议忽略 Python 缓存和虚拟环境
+__pycache__/
+*.pyc
+venv/
+.env

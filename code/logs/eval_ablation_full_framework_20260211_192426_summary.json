@@ -1,0 +1,61 @@
+{
+  "timestamp": "20260211_192426",
+  "result_file": "F:\\HomeBench-main\\HomeBench-main\\code\\results\\ablation_full_framework.json",
+  "total_samples": 1000,
+  "metrics": {
+    "all": {
+      "count": 1000,
+      "em": 0.563,
+      "precision": 0.7442665512765037,
+      "recall": 0.7375643224699828,
+      "f1": 0.7409002799913849
+    },
+    "VS": {
+      "count": 338,
+      "em": 0.44970414201183434,
+      "precision": 0.44837758112094395,
+      "recall": 0.44970414201183434,
+      "f1": 0.4490398818316101
+    },
+    "IS": {
+      "count": 389,
+      "em": 0.8868894601542416,
+      "precision": 0.8871794871794871,
+      "recall": 0.8894601542416453,
+      "f1": 0.8883183568677792
+    },
+    "VM": {
+      "count": 20,
+      "em": 0.6,
+      "precision": 0.7758620689655172,
+      "recall": 0.7758620689655172,
+      "f1": 0.7758620689655173
+    },
+    "IM": {
+      "count": 4,
+      "em": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "MM": {
+      "count": 249,
+      "em": 0.20080321285140562,
+      "precision": 0.771108179419525,
+      "recall": 0.7595841455490578,
+      "f1": 0.7653027823240589
+    }
+  },
+  "ia_grounding_stats": {
+    "ia_status": {
+      "all_valid": 507,
+      "all_invalid": 403,
+      "mixed": 90
+    },
+    "grounding": {
+      "invalid": 354,
+      "skipped": 403,
+      "valid": 243
+    }
+  }
+}

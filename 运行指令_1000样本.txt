@@ -1,0 +1,68 @@
+========================================
+消融实验运行指令 - 1000样本
+========================================
+
+【方式1: 一键运行所有实验】
+-----------------------------------------
+Git Bash:
+  bash run_ablation_study.sh
+
+Windows CMD:
+  run_ablation_study.bat
+
+
+【方式2: 手动运行单个实验】
+-----------------------------------------
+# 激活环境（Git Bash）
+source venv/Scripts/activate
+
+# 实验1: 完整框架 (IA + Grounding)
+python code/qwen_test_ia.py --sample_size 1000 --seed 42 --output ablation_full_framework.json
+
+# 实验2: 去除IA (只有Grounding)
+python code/qwen_test_ia.py --sample_size 1000 --seed 42 --no_ia --output ablation_no_ia.json
+
+# 实验3: 去除Grounding (只有IA)
+python code/qwen_test_ia.py --sample_size 1000 --seed 42 --no_grounding --output ablation_no_grounding.json
+
+# 实验4: Baseline (都不用)
+python code/qwen_test_ia.py --sample_size 1000 --seed 42 --no_ia --no_grounding --output ablation_baseline.json
+
+
+【评估结果】
+-----------------------------------------
+python code/eval_ia.py ablation_full_framework.json
+python code/eval_ia.py ablation_no_ia.json
+python code/eval_ia.py ablation_no_grounding.json
+python code/eval_ia.py ablation_baseline.json
+
+
+【快速测试（10样本）】
+-----------------------------------------
+python code/qwen_test_ia.py --sample_size 10 --seed 42 --output test.json
+python code/eval_ia.py test.json
+
+
+【预期时间】
+-----------------------------------------
+- 单个实验: 30-40分钟
+- 完整消融: 2-3小时
+- 快速测试: 1-2分钟
+
+
+【输出文件位置】
+-----------------------------------------
+结果: code/results/ablation_*.json
+日志: code/logs/eval_ablation_*_<timestamp>.log
+汇总: code/logs/eval_ablation_*_<timestamp>_summary.json
+
+
+【预期1000样本类型分布】
+-----------------------------------------
+VS (有效单指令): ~356样本 (35.6%)
+IS (无效单指令): ~390样本 (39.0%)
+VM (有效多指令): ~14样本 (1.4%)
+IM (无效多指令): ~6样本 (0.6%)
+MM (混合多指令): ~234样本 (23.4%)
+
+========================================

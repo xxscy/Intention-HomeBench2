@@ -1,0 +1,58 @@
+{
+  "timestamp": "20260209_163023",
+  "result_file": "F:\\HomeBench-main\\HomeBench-main\\code\\results\\ablation_no_grounding.json",
+  "total_samples": 300,
+  "metrics": {
+    "all": {
+      "count": 300,
+      "em": 0.02666666666666667,
+      "precision": 0.1322463768115942,
+      "recall": 0.12310286677908938,
+      "f1": 0.12751091703056772
+    },
+    "VS": {
+      "count": 117,
+      "em": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0
+    },
+    "IS": {
+      "count": 116,
+      "em": 0.06896551724137931,
+      "precision": 0.06837606837606838,
+      "recall": 0.06896551724137931,
+      "f1": 0.06866952789699571
+    },
+    "VM": {
+      "count": 8,
+      "em": 0.0,
+      "precision": 0.3125,
+      "recall": 0.2631578947368421,
+      "f1": 0.2857142857142857
+    },
+    "IM": {
+      "count": 1,
+      "em": 0.0,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+    },
+    "MM": {
+      "count": 58,
+      "em": 0.0,
+      "precision": 0.19601328903654486,
+      "recall": 0.17404129793510326,
+      "f1": 0.184375
+    }
+  },
+  "ia_grounding_stats": {
+    "ia_status": {
+      "Valid": 276,
+      "Invalid": 24
+    },
+    "grounding": {
+      "disabled": 300
+    }
+  }
+}
