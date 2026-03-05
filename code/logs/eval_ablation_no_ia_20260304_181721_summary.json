@@ -1,0 +1,11 @@
+{
+  "timestamp": "20260304_181721",
+  "result_file": "code/results/ablation_no_ia.json",
+  "total_samples": 100,
+  "metrics": {
+    "em": 0.65,
+    "precision": 0.740506329113924,
+    "recall": 0.7267080745341615,
+    "f1": 0.7335423197492165
+  }
+}

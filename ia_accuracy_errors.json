@@ -1,0 +1,2375 @@
+[
+  {
+    "id": "home61_multi_93",
+    "type": "multi3_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the aromatherapy device to 80 on the balcony."
+  },
+  {
+    "id": "home11_one_542",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Close the curtains in the living room."
+  },
+  {
+    "id": "home84_one_824",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 60 in the guest bedroom, then to 30 in the guest bedroom, decreas"
+  },
+  {
+    "id": "home79_one_278",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the heating temperature to 30 degrees in the living room."
+  },
+  {
+    "id": "home25_one_609",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the curtain degree by 10% on the balcony."
+  },
+  {
+    "id": "home88_one_74",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the aromatherapy in the foyer to 40."
+  },
+  {
+    "id": "home14_one_784",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Open the curtains in the living room by increasing their degree by 90 percent."
+  },
+  {
+    "id": "home17_multi_282",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the fan speed to automatic mode in the guest bedroom."
+  },
+  {
+    "id": "home95_one_622",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the dehumidifier to 60 in the store room."
+  },
+  {
+    "id": "home79_one_457",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the temperature of the air conditioner in the study room to 26 degrees."
+  },
+  {
+    "id": "home45_one_1078",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the guest bedroom to 60."
+  },
+  {
+    "id": "home80_one_82",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the humidifier to 40 in the guest bedroom."
+  },
+  {
+    "id": "home99_one_743",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the heating temperature in the master bedroom to 25 degrees."
+  },
+  {
+    "id": "home76_multi_154",
+    "type": "multi5_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Open the curtains on the balcony by increasing the degree by 70 percent."
+  },
+  {
+    "id": "home54_one_896",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 0 in the garage."
+  },
+  {
+    "id": "home39_one_135",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Lower the heating temperature in the study room by 2 degrees."
+  },
+  {
+    "id": "home78_one_448",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn off the aromatherapy device in the master bedroom."
+  },
+  {
+    "id": "home57_one_482",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the intensity of the dehumidifier in the dining room by 10 percent."
+  },
+  {
+    "id": "home89_one_353",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the aromatherapy in the living room to 40."
+  },
+  {
+    "id": "home71_multi_281",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Increase the intensity of the aromatherapy in the corridor by 4%, set the brightness of the lights i"
+  },
+  {
+    "id": "home10_one_827",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the living room to 50."
+  },
+  {
+    "id": "home57_one_466",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the intensity of the aromatherapy in the foyer by 30 percent."
+  },
+  {
+    "id": "home34_one_931",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the curtain to 40 degrees in the master bedroom."
+  },
+  {
+    "id": "home48_one_583",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn off the air purifiers in the dining room, decrease the volume of the media player in the master"
+  },
+  {
+    "id": "home49_one_918",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the vacuum robot to clean the foyer."
+  },
+  {
+    "id": "home53_one_114",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the aromatherapy to 60% and adjust the heating temperature in the guest bedroom"
+  },
+  {
+    "id": "home84_one_269",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the intensity of the humidifier by 1% in the living room."
+  },
+  {
+    "id": "home32_one_461",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the brightness of the light to the lowest level in the garage."
+  },
+  {
+    "id": "home71_one_40",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the heating temperature in the master bedroom to 29 degrees."
+  },
+  {
+    "id": "home97_one_375",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the volume of the media player by 20% in the master bedroom."
+  },
+  {
+    "id": "home43_one_1188",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the heating temperature to 19 degrees in the study room, increase the volume of the media player"
+  },
+  {
+    "id": "home23_one_714",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the store room to 10."
+  },
+  {
+    "id": "home4_one_531",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the aromatherapy intensity to 100 in the living room, decrease the light brightness by 33% in th"
+  },
+  {
+    "id": "home79_one_356",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the intensity of the dehumidifier in the store room by 40%."
+  },
+  {
+    "id": "home0_one_148",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Decrease the volume of the media player in the garage by 40 percent."
+  },
+  {
+    "id": "home81_one_454",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Adjust the curtain in the balcony to 70 degrees."
+  },
+  {
+    "id": "home71_one_123",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the interval of the aromatherapy device to 50 in the master bedroom."
+  },
+  {
+    "id": "home74_one_1097",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the brightness of the light in the study room by 51%."
+  },
+  {
+    "id": "home1_one_1015",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn off the humidifier in the living room."
+  },
+  {
+    "id": "home73_multi_11",
+    "type": "multi2_normal",
+    "oracle": "all_valid",
+    "model": "mixed",
+    "input": "Set the heating temperature to 17 degrees in the study room."
+  },
+  {
+    "id": "home62_one_288",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn on the fan in the guest bedroom."
+  },
+  {
+    "id": "home87_multi_413",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the air conditioner temperature in the study room by 1 degree."
+  },
+  {
+    "id": "home87_one_1264",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Close the curtains in the living room."
+  },
+  {
+    "id": "home20_one_978",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the aromatherapy in the foyer to 40."
+  },
+  {
+    "id": "home16_one_360",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the intensity of the aromatherapy device on the balcony by 40 percent."
+  },
+  {
+    "id": "home67_one_702",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Raise the curtain by 30% in the guest bedroom."
+  },
+  {
+    "id": "home73_one_553",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the aromatherapy device to 50 in the guest bedroom."
+  },
+  {
+    "id": "home33_multi_419",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the vacuum robot to clean the garage."
+  },
+  {
+    "id": "home7_multi_222",
+    "type": "multi6_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 60 in the kitchen."
+  },
+  {
+    "id": "home16_multi_319",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Open the curtains in the living room by increasing the degree by 80 percent."
+  },
+  {
+    "id": "home53_one_323",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn on the air purifiers in the study room."
+  },
+  {
+    "id": "home60_one_1207",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the fan speed of the air conditioner to low in the study room."
+  },
+  {
+    "id": "home5_one_392",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Adjust the curtain in the guest bedroom to 80 degrees."
+  },
+  {
+    "id": "home71_one_467",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the heating temperature to 20 degrees in the master bedroom."
+  },
+  {
+    "id": "home83_multi_252",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 70 in the balcony."
+  },
+  {
+    "id": "home56_one_923",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn on the heating in the master bedroom."
+  },
+  {
+    "id": "home33_multi_92",
+    "type": "multi3_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the aromatherapy in the master bedroom to 50, change the air purifiers in the m"
+  },
+  {
+    "id": "home18_one_115",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the brightness of the light in the living room to 70."
+  },
+  {
+    "id": "home47_one_808",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the foyer to 70."
+  },
+  {
+    "id": "home16_one_286",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the aromatherapy to 60 in the foyer, adjust the brightness of the light to 20 i"
+  },
+  {
+    "id": "home58_one_359",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the brightness of the light to 100 in the guest bedroom."
+  },
+  {
+    "id": "home33_one_1396",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the foyer to 40."
+  },
+  {
+    "id": "home44_one_1120",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the intensity of the aromatherapy device by 14% in the guest bedroom."
+  },
+  {
+    "id": "home12_one_598",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn off the humidifier in the study room."
+  },
+  {
+    "id": "home24_multi_78",
+    "type": "multi3_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Turn on the air purifiers in the study room."
+  },
+  {
+    "id": "home49_multi_413",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the air conditioner temperature in the guest bedroom to 19 degrees."
+  },
+  {
+    "id": "home45_one_883",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the aromatherapy interval by 10 seconds on the balcony."
+  },
+  {
+    "id": "home84_one_312",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the fan speed of the heating in the study room to low."
+  },
+  {
+    "id": "home57_one_699",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the fan speed of the air purifiers to low in the store room."
+  },
+  {
+    "id": "home52_multi_72",
+    "type": "multi3_normal",
+    "oracle": "all_valid",
+    "model": "mixed",
+    "input": "Increase the curtain degree by 10% on the balcony, turn off the humidifier in the living room, decre"
+  },
+  {
+    "id": "home2_one_396",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the brightness of the light in the garage by 5 percent."
+  },
+  {
+    "id": "home18_multi_84",
+    "type": "multi3_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the aromatherapy in the corridor to 100."
+  },
+  {
+    "id": "home44_one_396",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn on the humidifier in the study room."
+  },
+  {
+    "id": "home12_one_1284",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the fan speed of the air conditioner to high in the living room."
+  },
+  {
+    "id": "home46_one_1329",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the heating temperature in the bathroom by 54 degrees."
+  },
+  {
+    "id": "home53_one_118",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Decrease the intensity of the dehumidifier by 10% in the dining room."
+  },
+  {
+    "id": "home16_one_919",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the intensity of the dehumidifiers by 5% in the store room."
+  },
+  {
+    "id": "home89_one_1294",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the dehumidifier to 60 in the guest bedroom."
+  },
+  {
+    "id": "home81_multi_338",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the air conditioner temperature in the master bedroom to 21 degrees."
+  },
+  {
+    "id": "home4_one_730",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn on the heating in the guest bedroom."
+  },
+  {
+    "id": "home73_multi_1",
+    "type": "multi2_normal",
+    "oracle": "all_valid",
+    "model": "mixed",
+    "input": "Set the air purifiers in the store room to auto mode."
+  },
+  {
+    "id": "home23_one_885",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Adjust the brightness of the light in the foyer to 60%."
+  },
+  {
+    "id": "home44_one_284",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the brightness of the light to 20 in the foyer."
+  },
+  {
+    "id": "home90_multi_436",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the fan speed of the air conditioner to auto in the living room."
+  },
+  {
+    "id": "home84_multi_146",
+    "type": "multi4_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Turn on the heating in the living room, set the brightness of the light in the guest bedroom to 70, "
+  },
+  {
+    "id": "home34_one_138",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Move the air conditioner swing down in the living room."
+  },
+  {
+    "id": "home94_one_452",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the fan speed to low in the dining room."
+  },
+  {
+    "id": "home51_one_347",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the dehumidifiers in the living room to sleep mode."
+  },
+  {
+    "id": "home18_multi_423",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the air conditioner in the study room to cool mode, adjust the temperature to 18 degrees, open t"
+  },
+  {
+    "id": "home45_multi_349",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Decrease the volume of the media player on the balcony by 86 percent."
+  },
+  {
+    "id": "home23_one_648",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the heating temperature in the study room to 18 degrees."
+  },
+  {
+    "id": "home88_one_1270",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the temperature to 16 degrees in the master bedroom, 26 degrees in the guest bedroom, increase t"
+  },
+  {
+    "id": "home60_multi_424",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Decrease the heating temperature in the study room by 5 degrees."
+  },
+  {
+    "id": "home61_one_1069",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Raise the curtain in the guest bedroom by 30 percent."
+  },
+  {
+    "id": "home91_one_266",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Lower the air conditioner temperature in the living room by 2 degrees."
+  },
+  {
+    "id": "home79_one_949",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the aromatherapy in the master bedroom to 70 and adjust the heating temperature"
+  },
+  {
+    "id": "home3_one_623",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the humidifier to 100 in the living room, adjust the brightness of the light to"
+  },
+  {
+    "id": "home81_multi_277",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 100 in the store room."
+  },
+  {
+    "id": "home88_one_699",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the air conditioner temperature to 18 degrees in the guest bedroom."
+  },
+  {
+    "id": "home42_one_840",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the fan speed of the air purifiers in the garage to medium."
+  },
+  {
+    "id": "home92_one_880",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the heating temperature in the study room to 22 degrees."
+  },
+  {
+    "id": "home8_multi_363",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness to 0 in the garage for the light, adjust the volume to 70 in the living room for "
+  },
+  {
+    "id": "home4_multi_393",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the volume of the media player to 80 in the garage."
+  },
+  {
+    "id": "home72_multi_369",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the volume of the media player to 70 in the living room."
+  },
+  {
+    "id": "home2_one_410",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn off the fan in the kitchen."
+  },
+  {
+    "id": "home70_one_643",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the intensity of the dehumidifier by 40% in the study room."
+  },
+  {
+    "id": "home91_one_510",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the brightness of the light in the kitchen by 20 percent."
+  },
+  {
+    "id": "home76_one_1124",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the humidifier in the master bedroom to sleep mode."
+  },
+  {
+    "id": "home28_one_841",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the brightness of the light in the dining room by 17% and raise the intensity of the humidi"
+  },
+  {
+    "id": "home10_one_693",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Move the air conditioner swing downwards in the guest bedroom."
+  },
+  {
+    "id": "home60_one_127",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the degree of the curtain in the master bedroom by 60%, set the dehumidifiers to auto mode "
+  },
+  {
+    "id": "home71_multi_0",
+    "type": "multi2_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Increase the intensity of the humidifier by 52% in the store room."
+  },
+  {
+    "id": "home30_one_138",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the fan speed of the air purifier to medium in the guest bedroom."
+  },
+  {
+    "id": "home59_one_1459",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the brightness of the light in the bathroom by 63%."
+  },
+  {
+    "id": "home38_one_871",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the humidifier to 20 in the living room, adjust the fan speed of the air purifi"
+  },
+  {
+    "id": "home64_multi_417",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Turn off the humidifier in the store room and set the intensity of the aromatherapy device to 0 in t"
+  },
+  {
+    "id": "home74_multi_399",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the humidifier in the living room to auto mode, decrease the air conditioner temperature in the "
+  },
+  {
+    "id": "home80_one_1054",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 60 in the dining room."
+  },
+  {
+    "id": "home44_one_1137",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the air conditioner temperature in the living room to 27 degrees."
+  },
+  {
+    "id": "home95_one_304",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the air conditioner fan speed to high in the guest bedroom."
+  },
+  {
+    "id": "home15_one_794",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 60 in the balcony, increase the intensity of the aromatherapy by "
+  },
+  {
+    "id": "home50_one_313",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the volume of the media player to 60 in the master bedroom."
+  },
+  {
+    "id": "home37_one_718",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the intensity of the dehumidifiers by 17% in the store room, set the brightness of the ligh"
+  },
+  {
+    "id": "home29_one_113",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the curtain degree to 70 in the master bedroom."
+  },
+  {
+    "id": "home36_one_431",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the aromatherapy interval to 10 minutes on the balcony."
+  },
+  {
+    "id": "home96_one_764",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the brightness of the light in the bathroom by 33 percent."
+  },
+  {
+    "id": "home66_one_415",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Decrease the intensity of the dehumidifiers by 20% in the store room."
+  },
+  {
+    "id": "home65_one_265",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Pack up the trash in the garage."
+  },
+  {
+    "id": "home3_one_758",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn off the aromatherapy in the balcony and set the brightness of the light in the living room to 9"
+  },
+  {
+    "id": "home48_multi_14",
+    "type": "multi2_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Turn off the humidifier in the guest bedroom."
+  },
+  {
+    "id": "home66_multi_377",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Turn on the water heater in the kitchen."
+  },
+  {
+    "id": "home12_one_1321",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the garage to 10."
+  },
+  {
+    "id": "home59_one_317",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Stop the media player in the garage."
+  },
+  {
+    "id": "home75_one_912",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light on the balcony to 30."
+  },
+  {
+    "id": "home12_multi_285",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Decrease the intensity of the aromatherapy device by 40% in the living room."
+  },
+  {
+    "id": "home66_one_179",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Open the curtain in the guest bedroom to 80% full extension."
+  },
+  {
+    "id": "home77_one_1010",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Raise the curtain in the guest bedroom by 10 percent."
+  },
+  {
+    "id": "home40_multi_145",
+    "type": "multi4_normal",
+    "oracle": "all_valid",
+    "model": "mixed",
+    "input": "Set the dehumidifier intensity to 30 in the store room, adjust the air conditioner temperature to 18"
+  },
+  {
+    "id": "home80_one_1282",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Pause the media player in the living room."
+  },
+  {
+    "id": "home85_one_649",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the aromatherapy device to 100 in the master bedroom."
+  },
+  {
+    "id": "home61_one_749",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the aromatherapy in the master bedroom to 100 and decrease the heating temperat"
+  },
+  {
+    "id": "home78_multi_12",
+    "type": "multi2_unexist_device",
+    "oracle": "all_invalid",
+    "model": "mixed",
+    "input": "Set the air conditioner temperature to 25 degrees in the guest bedroom."
+  },
+  {
+    "id": "home27_one_760",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the curtain degree to 100 in the study room."
+  },
+  {
+    "id": "home0_multi_19",
+    "type": "multi2_unexist_device",
+    "oracle": "all_invalid",
+    "model": "mixed",
+    "input": "Decrease the volume of the media player by 79% in the living room."
+  },
+  {
+    "id": "home81_multi_325",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Open the curtains in the guest bedroom by increasing their level to 70%."
+  },
+  {
+    "id": "home24_one_338",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the humidifier to 30 in the master bedroom."
+  },
+  {
+    "id": "home38_one_1079",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the aromatherapy device to 100 in the corridor."
+  },
+  {
+    "id": "home99_one_565",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn on the aromatherapy in the living room."
+  },
+  {
+    "id": "home63_one_650",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the humidifier to 80% in the guest bedroom."
+  },
+  {
+    "id": "home57_one_664",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the brightness of the light in the dining room by 13 percent, set the swing of the air cond"
+  },
+  {
+    "id": "home46_multi_305",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the water heater temperature to 50 degrees in the kitchen."
+  },
+  {
+    "id": "home46_multi_357",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the heating temperature to 20 degrees in the master bedroom."
+  },
+  {
+    "id": "home90_one_1081",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the intensity of the humidifier by 12% in the living room, 38% in the master bedroom, and 7"
+  },
+  {
+    "id": "home56_one_545",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the temperature to 16 degrees on the air conditioner in the master bedroom, adjust the curtain d"
+  },
+  {
+    "id": "home97_one_672",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the curtain in the living room to 100 degrees, set the heating fan speed to auto in the guest be"
+  },
+  {
+    "id": "home57_multi_346",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the volume of the media player to 100 in the balcony."
+  },
+  {
+    "id": "home55_one_854",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the heating temperature in the master bedroom to 16 degrees."
+  },
+  {
+    "id": "home10_multi_84",
+    "type": "multi3_normal",
+    "oracle": "all_valid",
+    "model": "mixed",
+    "input": "Open the curtains in the guest bedroom by increasing them to 80 percent."
+  },
+  {
+    "id": "home75_multi_418",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the interval of the aromatherapy device in the corridor to 20."
+  },
+  {
+    "id": "home95_multi_291",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the heating temperature in the guest bedroom by 2 degrees."
+  },
+  {
+    "id": "home59_one_1392",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the air conditioner swing to the middle and decrease the brightness of the light in the garage b"
+  },
+  {
+    "id": "home25_one_926",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the air conditioner temperature in the master bedroom to 22 degrees."
+  },
+  {
+    "id": "home15_one_936",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn off the air conditioner in the living room."
+  },
+  {
+    "id": "home78_one_807",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Fully open the curtains in the living room."
+  },
+  {
+    "id": "home99_multi_67",
+    "type": "multi3_normal",
+    "oracle": "all_valid",
+    "model": "mixed",
+    "input": "Set the brightness of the light to 40 in the master bedroom."
+  },
+  {
+    "id": "home56_multi_6",
+    "type": "multi2_mix",
+    "oracle": "mixed",
+    "model": "all_invalid",
+    "input": "Increase the volume of the media player by 15% in the master bedroom."
+  },
+  {
+    "id": "home86_one_150",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the interval of the aromatherapy in the living room to 30 minutes."
+  },
+  {
+    "id": "home37_one_703",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the curtain to 30 degrees in the guest bedroom, adjust the brightness of the light to 70 in the "
+  },
+  {
+    "id": "home44_one_1176",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the brightness of the light by 60 percent in the master bedroom, set the air purifiers fan "
+  },
+  {
+    "id": "home61_one_1191",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Open the blinds in the garage."
+  },
+  {
+    "id": "home2_one_1227",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the dehumidifier to 40 in the master bedroom."
+  },
+  {
+    "id": "home97_one_540",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn off the aromatherapy in the guest bedroom and decrease the intensity by 26%."
+  },
+  {
+    "id": "home1_one_266",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Decrease the heating temperature in the guest bedroom by 8 degrees."
+  },
+  {
+    "id": "home99_multi_304",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the bathroom to 70%."
+  },
+  {
+    "id": "home43_one_1034",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the intensity of the humidifier by 40% in the guest bedroom."
+  },
+  {
+    "id": "home39_one_483",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn on the aromatherapy in the living room, set the curtain in the guest bedroom to 90 degrees, adj"
+  },
+  {
+    "id": "home96_multi_405",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the heating temperature in the master bedroom to 24 degrees."
+  },
+  {
+    "id": "home82_one_247",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Lower the brightness of the light in the study room by 11%."
+  },
+  {
+    "id": "home96_one_666",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the dining room to 60, increase the intensity of the humidifier i"
+  },
+  {
+    "id": "home23_one_792",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the volume of the media player to 30 on the balcony."
+  },
+  {
+    "id": "home34_multi_379",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the humidifier to 100% in the store room."
+  },
+  {
+    "id": "home22_one_924",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the intensity of the dehumidifiers by 50% in the dining room, set the temperature of the he"
+  },
+  {
+    "id": "home20_one_765",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the heating temperature in the bathroom to 26 degrees."
+  },
+  {
+    "id": "home9_one_268",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the brightness of the light to 100 in the corridor."
+  },
+  {
+    "id": "home0_multi_428",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Increase the volume of the media player by 6% in the master bedroom."
+  },
+  {
+    "id": "home74_multi_196",
+    "type": "multi5_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the air conditioner temperature in the guest bedroom by 1 degree and set the heating temperatu"
+  },
+  {
+    "id": "home51_one_1263",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the brightness of the light in the foyer by 17%."
+  },
+  {
+    "id": "home43_multi_303",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the air conditioner temperature in the master bedroom by 1 degree."
+  },
+  {
+    "id": "home80_multi_387",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to the lowest level in the master bedroom."
+  },
+  {
+    "id": "home3_multi_445",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the dehumidifier in the store room to 60."
+  },
+  {
+    "id": "home54_multi_364",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the temperature of the heating in the bathroom by 3 degrees, increase the intensity of the deh"
+  },
+  {
+    "id": "home99_multi_372",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the heating temperature to 18 degrees in the living room."
+  },
+  {
+    "id": "home79_one_978",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the water heater temperature to 75 degrees in the kitchen."
+  },
+  {
+    "id": "home36_one_726",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the air conditioner temperature in the guest bedroom to 23 degrees."
+  },
+  {
+    "id": "home16_multi_410",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Pause the media player in the garage."
+  },
+  {
+    "id": "home64_one_403",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the interval of the aromatherapy device in the master bedroom to 60 minutes."
+  },
+  {
+    "id": "home29_one_555",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the intensity of the dehumidifiers by 20% in the master bedroom."
+  },
+  {
+    "id": "home53_multi_296",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Increase the intensity of the humidifier by 52% in the guest bedroom."
+  },
+  {
+    "id": "home27_multi_257",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Increase the brightness of the light in the dining room by 3 percent."
+  },
+  {
+    "id": "home52_one_923",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the degree of the curtain by 30 percent in the guest bedroom, put the humidifier in sleep m"
+  },
+  {
+    "id": "home16_one_349",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the temperature of the air conditioner in the study room to 21 degrees."
+  },
+  {
+    "id": "home57_multi_5",
+    "type": "multi2_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the aromatherapy to 90 in the balcony, adjust the fan to swing up in the master"
+  },
+  {
+    "id": "home67_one_561",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Lower the air conditioner temperature in the living room to 20 degrees and decrease it by 9 degrees "
+  },
+  {
+    "id": "home32_one_615",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the humidifier to 70% in the dining room."
+  },
+  {
+    "id": "home85_one_733",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the heating temperature in the bathroom by 2 degrees."
+  },
+  {
+    "id": "home77_one_348",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the air conditioner in the guest bedroom to cool mode."
+  },
+  {
+    "id": "home26_one_90",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the curtain degree to 50 in the living room."
+  },
+  {
+    "id": "home85_one_415",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Reduce the air conditioner temperature in the study room by 5 degrees."
+  },
+  {
+    "id": "home21_multi_367",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the bathroom to 80."
+  },
+  {
+    "id": "home44_one_333",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn off the aromatherapy device in the guest bedroom."
+  },
+  {
+    "id": "home23_one_967",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the air conditioner temperature in the master bedroom by 1 degree."
+  },
+  {
+    "id": "home29_one_1138",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the brightness of the light in the corridor by 11 percent."
+  },
+  {
+    "id": "home38_one_1216",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn on the fan in the master bedroom."
+  },
+  {
+    "id": "home59_one_1028",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the air conditioner temperature in the master bedroom by 5 degrees."
+  },
+  {
+    "id": "home27_one_1251",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Lower the air conditioner temperature in the master bedroom by 5 degrees."
+  },
+  {
+    "id": "home31_one_1158",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the dehumidifier to 100% in the living room, decrease the heating temperature b"
+  },
+  {
+    "id": "home51_one_93",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the volume of the media player to 50 in the master bedroom."
+  },
+  {
+    "id": "home21_multi_316",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 50 in the dining room."
+  },
+  {
+    "id": "home63_multi_393",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the fan speed of the air purifiers to high in the guest bedroom."
+  },
+  {
+    "id": "home93_one_226",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the dehumidifier to 100 in the study room."
+  },
+  {
+    "id": "home34_multi_30",
+    "type": "multi2_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the heating temperature in the living room by 59 degrees, increase the curtain degree by 30 pe"
+  },
+  {
+    "id": "home71_one_1353",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Lower the air conditioner temperature in the study room by 6 degrees."
+  },
+  {
+    "id": "home90_multi_383",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Decrease the intensity of the humidifier by 50% in the study room."
+  },
+  {
+    "id": "home49_one_1127",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the heating temperature to 24 degrees in the guest bedroom."
+  },
+  {
+    "id": "home61_multi_414",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the interval of the aromatherapy device in the living room to 30 minutes."
+  },
+  {
+    "id": "home37_multi_342",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the fan speed of the heating system to medium in the study room."
+  },
+  {
+    "id": "home77_multi_443",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 30 in the living room."
+  },
+  {
+    "id": "home23_one_81",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the heating temperature to 20 degrees in the guest bedroom."
+  },
+  {
+    "id": "home2_one_577",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the curtain openness by 10% in the living room, decrease the volume of the media player by "
+  },
+  {
+    "id": "home60_one_880",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the fan speed to high in the kitchen."
+  },
+  {
+    "id": "home61_one_324",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn off the light in the study room."
+  },
+  {
+    "id": "home24_one_113",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Decrease the air conditioner temperature in the master bedroom by 4 degrees."
+  },
+  {
+    "id": "home42_one_975",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the heating temperature to 16 degrees in the guest bedroom, instruct the vacuum robot to clean t"
+  },
+  {
+    "id": "home23_one_510",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the interval of the aromatherapy device in the guest bedroom by 35 seconds."
+  },
+  {
+    "id": "home71_multi_434",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the air conditioner temperature in the guest bedroom by 5 degrees, increase the intensity of t"
+  },
+  {
+    "id": "home75_multi_311",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Turn on the air conditioner in the guest bedroom."
+  },
+  {
+    "id": "home82_one_102",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the aromatherapy device to 60 in the guest bedroom."
+  },
+  {
+    "id": "home42_multi_173",
+    "type": "multi5_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the dehumidifiers to 100 in the dining room."
+  },
+  {
+    "id": "home89_one_293",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the brightness of the light in the foyer to 20."
+  },
+  {
+    "id": "home78_one_295",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the air conditioner temperature in the guest bedroom to 23 degrees."
+  },
+  {
+    "id": "home83_one_881",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn on the light in the kitchen."
+  },
+  {
+    "id": "home47_one_989",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "mixed",
+    "input": "Lower the air conditioner temperature in the living room by 1 degree."
+  },
+  {
+    "id": "home83_multi_257",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Adjust the brightness of the light in the garage to 70, turn off the humidifier in the store room, s"
+  },
+  {
+    "id": "home72_multi_133",
+    "type": "multi4_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the humidifier to 40 in the master bedroom."
+  },
+  {
+    "id": "home7_one_1010",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Lower the air conditioner temperature in the guest bedroom by 5 degrees."
+  },
+  {
+    "id": "home14_one_741",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Pause the media player in the garage."
+  },
+  {
+    "id": "home56_multi_385",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the dehumidifier to 30 in the living room."
+  },
+  {
+    "id": "home86_multi_417",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the volume to 20 on the media player in the living room, adjust the temperature to 20 on the hea"
+  },
+  {
+    "id": "home3_one_254",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Lower the swing of the air conditioner in the study room, turn on the dehumidifiers in the living ro"
+  },
+  {
+    "id": "home34_multi_269",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the temperature of the heating in the study room by 65 degrees, increase the intensity of the "
+  },
+  {
+    "id": "home38_one_781",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the water heater temperature to 65 degrees in the kitchen."
+  },
+  {
+    "id": "home8_one_139",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Open the curtains in the master bedroom fully."
+  },
+  {
+    "id": "home40_multi_59",
+    "type": "multi3_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Raise the curtain by 90% in the study room, increase the intensity of the humidifier by 90% in the s"
+  },
+  {
+    "id": "home69_one_535",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the air conditioner in the guest bedroom to cool mode."
+  },
+  {
+    "id": "home5_one_1263",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the curtain in the balcony to 90 degrees, turn on the aromatherapy in the corridor, adjust the b"
+  },
+  {
+    "id": "home67_one_593",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Lower the heating temperature in the guest bedroom by 7 degrees, increase the curtain degree by 20 p"
+  },
+  {
+    "id": "home70_one_89",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the curtain to 60 degrees in the living room."
+  },
+  {
+    "id": "home85_one_819",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the interval of the aromatherapy device to 30 minutes in the guest bedroom."
+  },
+  {
+    "id": "home94_one_989",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 80% in the corridor, adjust the aromatherapy interval to 60 minut"
+  },
+  {
+    "id": "home83_multi_369",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the garage to 60."
+  },
+  {
+    "id": "home56_one_690",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the volume of the media player by 10% in the garage."
+  },
+  {
+    "id": "home98_one_634",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the fan speed of the air purifiers to medium in the master bedroom."
+  },
+  {
+    "id": "home0_one_944",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the humidifier to 80% in the guest bedroom."
+  },
+  {
+    "id": "home95_multi_361",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Increase the degree of the curtain by 30% in the guest bedroom, adjust the heating temperature in th"
+  },
+  {
+    "id": "home56_multi_287",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the air conditioner temperature to 30 degrees in the guest bedroom."
+  },
+  {
+    "id": "home58_one_91",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Empty the trash in the kitchen by packing it up."
+  },
+  {
+    "id": "home9_multi_365",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 20 in the kitchen."
+  },
+  {
+    "id": "home45_one_1076",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Pack up the trash in the guest bedroom."
+  },
+  {
+    "id": "home22_one_1045",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the heating temperature in the living room by 7 degrees, turn on the humidifier in the dini"
+  },
+  {
+    "id": "home58_one_739",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the fan speed to medium in the study room, set the air purifiers mode to sleep in the garage, tu"
+  },
+  {
+    "id": "home13_one_362",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Pack up the trash in the bathroom."
+  },
+  {
+    "id": "home48_one_886",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the garage to 50."
+  },
+  {
+    "id": "home53_multi_205",
+    "type": "multi6_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the curtain angle to 90 degrees in the living room."
+  },
+  {
+    "id": "home92_multi_299",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the dehumidifiers in the dining room to sleep mode."
+  },
+  {
+    "id": "home55_one_325",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Decrease the volume of the media player in the living room by 40%, and set the volume of the media p"
+  },
+  {
+    "id": "home12_one_419",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the heating temperature in the living room by 2 degrees."
+  },
+  {
+    "id": "home55_one_1214",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Turn off the dehumidifier in the store room."
+  },
+  {
+    "id": "home72_one_825",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the fan speed of the air purifiers to auto in the master bedroom."
+  },
+  {
+    "id": "home42_one_826",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the bathroom to 30."
+  },
+  {
+    "id": "home35_one_647",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the air purifiers in the garage to automatic mode, then adjust the air conditioner temperature i"
+  },
+  {
+    "id": "home66_one_548",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light to 90 in the balcony, adjust the air conditioner in the living room "
+  },
+  {
+    "id": "home87_multi_428",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the humidifier to 80% in the study room."
+  },
+  {
+    "id": "home30_one_866",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the heating temperature in the bathroom to 20 degrees."
+  },
+  {
+    "id": "home27_one_775",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Raise the curtain in the study room by 20%."
+  },
+  {
+    "id": "home92_multi_447",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the fan speed of the air purifiers in the dining room by 1 level."
+  },
+  {
+    "id": "home74_multi_281",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the dehumidifier intensity to 60 in the dining room, raise the temperature of the air conditione"
+  },
+  {
+    "id": "home77_multi_361",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the air conditioner in the study room to cool mode."
+  },
+  {
+    "id": "home29_multi_69",
+    "type": "multi3_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the fan speed of the air conditioner to high in the living room."
+  },
+  {
+    "id": "home31_one_586",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the temperature to 30 degrees in the study room for the air conditioner, adjust the heating temp"
+  },
+  {
+    "id": "home60_one_347",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn off the lights in the store room."
+  },
+  {
+    "id": "home56_one_5",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn on the dehumidifiers in the living room."
+  },
+  {
+    "id": "home11_multi_372",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the curtain in the balcony to 80 degrees, adjust the brightness of the light in the garage to 20"
+  },
+  {
+    "id": "home36_multi_320",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the air conditioner temperature in the master bedroom by 3 degrees."
+  },
+  {
+    "id": "home77_one_1201",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the interval of the aromatherapy on the balcony by 19 seconds and set the brightness of the"
+  },
+  {
+    "id": "home56_multi_337",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Lower the brightness of the light in the master bedroom by 43%."
+  },
+  {
+    "id": "home66_one_1172",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the intensity of the aromatherapy device by 50% in the guest bedroom."
+  },
+  {
+    "id": "home63_one_685",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the water heater temperature to 100 degrees in the kitchen."
+  },
+  {
+    "id": "home79_one_460",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the air conditioner swing level in the study room."
+  },
+  {
+    "id": "home84_one_1016",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the aromatherapy in the foyer to 50%."
+  },
+  {
+    "id": "home46_one_603",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Adjust the brightness of the light in the corridor to 10."
+  },
+  {
+    "id": "home84_one_814",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Vacuum the living room with the vacuum robot, increase the intensity of the humidifier by 12% in the"
+  },
+  {
+    "id": "home92_multi_418",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the interval of the aromatherapy in the living room to 60 minutes, decrease the volume of the me"
+  },
+  {
+    "id": "home69_one_663",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the humidifier in the dining room to sleep mode, adjust the intensity of the aromatherapy device"
+  },
+  {
+    "id": "home20_one_1258",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "mixed",
+    "input": "Set the air conditioner temperature in the master bedroom to 22 degrees."
+  },
+  {
+    "id": "home33_multi_393",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the intensity of the dehumidifiers to 40 in the living room, lower the heating temperature in th"
+  },
+  {
+    "id": "home10_multi_71",
+    "type": "multi3_mix",
+    "oracle": "mixed",
+    "model": "all_invalid",
+    "input": "Increase the intensity of the humidifier in the dining room to 40%."
+  },
+  {
+    "id": "home68_one_94",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the intensity of the aromatherapy in the balcony by 7%."
+  },
+  {
+    "id": "home59_one_349",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Increase the volume of the media player by 20% in the master bedroom, set the brightness of the ligh"
+  },
+  {
+    "id": "home47_one_248",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Turn on the heating in the study room and stop the media player in the garage."
+  },
+  {
+    "id": "home99_one_407",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the brightness of the light to 70 in the living room, switch the heating to fan-only mode in the"
+  },
+  {
+    "id": "home91_one_630",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the dehumidifier to 60 in the dining room."
+  },
+  {
+    "id": "home77_one_57",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Lower the heating temperature in the bathroom to 22 degrees and decrease the volume of the media pla"
+  },
+  {
+    "id": "home42_multi_424",
+    "type": "multi10_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the foyer to 60."
+  },
+  {
+    "id": "home13_multi_319",
+    "type": "multi8_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Close the blinds in the garage, decrease the brightness of the light in the bathroom by 69%, and tur"
+  },
+  {
+    "id": "home43_one_472",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the brightness of the light in the dining room to 90."
+  },
+  {
+    "id": "home49_one_1148",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the heating temperature to 27 degrees in the guest bedroom."
+  },
+  {
+    "id": "home32_multi_8",
+    "type": "multi2_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Turn off the dehumidifier in the dining room."
+  },
+  {
+    "id": "home92_one_733",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the brightness of the light in the master bedroom by 86 percent, set the temperature of the"
+  },
+  {
+    "id": "home50_one_715",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Increase the volume of the media player by 5% in the garage, lower the air conditioner temperature i"
+  },
+  {
+    "id": "home59_one_307",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the volume of the media player in the garage to 30."
+  },
+  {
+    "id": "home73_multi_115",
+    "type": "multi4_normal",
+    "oracle": "all_valid",
+    "model": "mixed",
+    "input": "Set the temperature of the air conditioner in the study room to 18 degrees."
+  },
+  {
+    "id": "home14_one_910",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Lower the air conditioner fan speed by 1 level in the guest bedroom."
+  },
+  {
+    "id": "home74_multi_82",
+    "type": "multi3_normal",
+    "oracle": "all_valid",
+    "model": "mixed",
+    "input": "Set the air conditioner in the study room to automatic swing mode."
+  },
+  {
+    "id": "home64_multi_5",
+    "type": "multi2_normal",
+    "oracle": "all_valid",
+    "model": "mixed",
+    "input": "Set the brightness of the light in the corridor to 20%, and decrease the brightness of the light in "
+  },
+  {
+    "id": "home35_one_260",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the intensity of the dehumidifier to 70 in the living room."
+  },
+  {
+    "id": "home39_one_979",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the air conditioner temperature in the master bedroom to 20 degrees."
+  },
+  {
+    "id": "home84_one_738",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the air conditioner temperature in the study room by 6 degrees."
+  },
+  {
+    "id": "home30_one_1247",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the volume of the media player to 60 in the living room, adjust the curtain to 40 degrees in the"
+  },
+  {
+    "id": "home50_one_943",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the humidifier to 50 in the master bedroom."
+  },
+  {
+    "id": "home97_one_326",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the brightness of the light to 50 in the foyer."
+  },
+  {
+    "id": "home13_one_967",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Decrease the intensity of the humidifier by 25% in the master bedroom."
+  },
+  {
+    "id": "home59_multi_264",
+    "type": "multi7_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Increase the fan speed of the air conditioner in the guest bedroom by 1 level."
+  },
+  {
+    "id": "home7_one_225",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the brightness of the light to 20 in the dining room, then to 70 in the dining room; decrease th"
+  },
+  {
+    "id": "home32_one_560",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the brightness of the light in the foyer to 30."
+  },
+  {
+    "id": "home91_one_252",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the water heater temperature to 60 degrees in the kitchen, adjust the heating temperature to 27 "
+  },
+  {
+    "id": "home29_one_729",
+    "type": "unexist_attribute",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Set the intensity of the aromatherapy in the master bedroom to 60 and increase the air conditioner t"
+  },
+  {
+    "id": "home95_multi_384",
+    "type": "multi9_mix",
+    "oracle": "mixed",
+    "model": "all_valid",
+    "input": "Set the volume of the media player to 20 in the master bedroom."
+  },
+  {
+    "id": "home61_one_576",
+    "type": "normal",
+    "oracle": "all_valid",
+    "model": "all_invalid",
+    "input": "Set the air conditioner in the study room to the middle swing position."
+  },
+  {
+    "id": "home85_one_1126",
+    "type": "unexist_device",
+    "oracle": "all_invalid",
+    "model": "all_valid",
+    "input": "Lower the heating temperature in the living room by 56 degrees."
+  }
+]

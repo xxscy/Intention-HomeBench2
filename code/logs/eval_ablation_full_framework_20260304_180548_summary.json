@@ -1,0 +1,11 @@
+{
+  "timestamp": "20260304_180548",
+  "result_file": "code/results/ablation_full_framework.json",
+  "total_samples": 900,
+  "metrics": {
+    "em": 0.5977777777777777,
+    "precision": 0.7369928400954654,
+    "recall": 0.7369928400954654,
+    "f1": 0.7369928400954653
+  }
+}

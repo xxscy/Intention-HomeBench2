@@ -1,0 +1,51 @@
+{
+  "timestamp": "20260304_180432",
+  "result_file": "code/results/ablation_no_ia.json",
+  "total_samples": 100,
+  "metrics": {
+    "all": {
+      "count": 100,
+      "em": 0.72,
+      "precision": 0.7974683544303798,
+      "recall": 0.782608695652174,
+      "f1": 0.7899686520376176
+    },
+    "VS": {
+      "count": 42,
+      "em": 0.7142857142857143,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143,
+      "f1": 0.7142857142857143
+    },
+    "IS": {
+      "count": 42,
+      "em": 0.9047619047619048,
+      "precision": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "f1": 0.9047619047619048
+    },
+    "VM": {
+      "count": 1,
+      "em": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "MM": {
+      "count": 15,
+      "em": 0.2,
+      "precision": 0.7777777777777778,
+      "recall": 0.7466666666666667,
+      "f1": 0.761904761904762
+    }
+  },
+  "ia_grounding_stats": {
+    "ia_status": {
+      "disabled": 100
+    },
+    "grounding": {
+      "invalid": 45,
+      "valid": 55
+    }
+  }
+}

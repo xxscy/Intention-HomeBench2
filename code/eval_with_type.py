@@ -70,7 +70,7 @@ def classify_type(type_str):
         return "IS"  # 无效单指令
     elif type_str.startswith("multi") and "normal" in type_str:
         return "VM"  # 有效多指令
-    elif type_str.startswith("multi") and "invalid" in type_str:
+    elif type_str.startswith("multi") and ("unexist" in type_str or "invalid" in type_str):
         return "IM"  # 无效多指令
     elif type_str.startswith("multi") and "mix" in type_str:
         return "MM"  # 混合多指令
@@ -78,17 +78,13 @@ def classify_type(type_str):
         return "unknown"
 
 
-def evaluate(result_file):
+def evaluate(result_file, test_data_path=None):
     """评估结果文件"""
     print(f"\n{'='*60}")
     print(f"HomeBench 评估报告")
     print(f"{'='*60}")
     print(f"评估时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"结果文件: {result_file}")
-    
-    # 加载类型映射
-    print(f"加载测试数据类型信息...")
-    type_map = load_test_data_types()
     
     # 加载结果文件
     print(f"加载结果文件...")
@@ -98,6 +94,22 @@ def evaluate(result_file):
             results.append(json.loads(line))
     
     print(f"总样本数: {len(results)}")
+    
+    # 检查结果文件是否包含 type 字段
+    has_type_field = all('type' in r for r in results)
+    
+    if has_type_field:
+        print(f"使用结果文件中的 type 字段")
+        type_map = {idx: r.get('type', 'unknown') for idx, r in enumerate(results)}
+    else:
+        # 加载类型映射（从测试数据）
+        print(f"从测试数据加载类型信息...")
+        data_path = test_data_path if test_data_path else TEST_DATA_PATH
+        type_map = {}
+        with open(data_path, "r", encoding="utf-8") as f:
+            for idx, line in enumerate(f):
+                data = json.loads(line)
+                type_map[idx] = data.get("type", "unknown")
     
     # 初始化统计
     stats = {
@@ -231,14 +243,16 @@ if __name__ == "__main__":
     import sys
     
     if len(sys.argv) < 2:
-        print("用法: python eval_with_type.py <result_file>")
+        print("用法: python eval_with_type.py <result_file> [test_data_path]")
         print("示例: python eval_with_type.py code/results/qwen_few_shot_5k_test_result.json")
+        print("      python eval_with_type.py code/results/ablation_no_ia.json dataset/test_data_multi_types.jsonl")
         sys.exit(1)
     
     result_file = sys.argv[1]
+    test_data_path = sys.argv[2] if len(sys.argv) >= 3 else None
     
     if not os.path.exists(result_file):
         print(f"错误: 文件不存在 - {result_file}")
         sys.exit(1)
     
-    evaluate(result_file)
+    evaluate(result_file, test_data_path)

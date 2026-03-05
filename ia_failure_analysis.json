@@ -1,0 +1,41 @@
+{
+  "false_positive": [],
+  "false_negative": [
+    {
+      "input": "",
+      "ia_status": "all_invalid",
+      "prediction": "",
+      "ground_truth": "",
+      "type": "multi2_unexist_device"
+    },
+    {
+      "input": "",
+      "ia_status": "all_invalid",
+      "prediction": "",
+      "ground_truth": "",
+      "type": "multi2_unexist_device"
+    },
+    {
+      "input": "",
+      "ia_status": "all_invalid",
+      "prediction": "",
+      "ground_truth": "",
+      "type": "multi2_unexist_device"
+    },
+    {
+      "input": "",
+      "ia_status": "all_invalid",
+      "prediction": "",
+      "ground_truth": "",
+      "type": "multi2_unexist_device"
+    },
+    {
+      "input": "",
+      "ia_status": "all_invalid",
+      "prediction": "",
+      "ground_truth": "",
+      "type": "multi2_unexist_device"
+    }
+  ],
+  "mixed_errors": []
+}

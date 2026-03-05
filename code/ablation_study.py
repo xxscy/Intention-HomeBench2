@@ -19,7 +19,8 @@ import argparse
 
 # 路径配置
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEST_DATA_PATH = os.path.join(BASE_DIR, "dataset", "test_data.jsonl")
+# 默认使用完整测试集，可通过命令行参数指定子集
+TEST_DATA_PATH = os.path.join(BASE_DIR, 'dataset', 'test_data.jsonl')
 HOME_STATUS_PATH = os.path.join(BASE_DIR, "dataset", "home_status_method.jsonl")
 SYSTEM_PATH = os.path.join(BASE_DIR, "code", "system.txt")
 EXAMPLE_PATH = os.path.join(BASE_DIR, "code", "example.txt")
@@ -27,11 +28,95 @@ MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-7B-Instruct")
 RESULTS_DIR = os.path.join(BASE_DIR, "code", "results")
 
 # ============================================
-# 意图分析 Prompt
+# 意图分析 Prompt（优化版 - 更严格的验证规则）
 # ============================================
-IA_SYSTEM = """You are a smart home intent analyzer. Analyze if each operation in the user command is valid.
-Check: 1) Does the room exist? 2) Does the device exist in that room? 3) Does the device support the action/attribute?
-Output JSON: {"operations": [{"desc": "...", "valid": true/false, "reason": "..."}], "all_valid": true/false}"""
+IA_SYSTEM = """You are a smart home intent analyzer. Your task is to verify if each operation in the user command can be executed.
+
+CRITICAL VALIDATION RULES:
+1. Room Existence: Check if the mentioned room exists in <home_state>
+2. Device Existence: Check if the device exists in that specific room
+3. Attribute Support: Check if the device supports the requested attribute/action
+4. Attribute Values: Verify the value is within valid range or options
+
+IMPORTANT:
+- If a room doesn't exist, ALL operations for that room are INVALID
+- If a device doesn't exist in the specified room, the operation is INVALID
+- If a device doesn't support an attribute (not listed in its attributes), the operation is INVALID
+- Check EACH operation independently
+
+Output ONLY valid JSON in this exact format:
+{"operations": [{"desc": "operation description", "valid": true/false, "reason": "specific reason"}], "all_valid": true/false}"""
+
+# Few-shot 示例（优化版：更清晰的验证逻辑）
+IA_FEW_SHOT_EXAMPLES = """
+# Valid Example 1: Single operation, device exists
+<home_state>
+living_room:
+  light
+    state: on
+    brightness: 80 (range: 0 - 100)
+</home_state>
+<command>Turn off the light in living room</command>
+Output: {"operations": [{"desc": "turn off light in living_room", "valid": true, "reason": "living_room exists, light exists, supports turn_off"}], "all_valid": true}
+
+# Valid Example 2: Multiple operations, all devices exist
+<home_state>
+bedroom:
+  light
+    state: on
+    brightness: 50
+  curtain
+    state: open
+    degree: 100
+</home_state>
+<command>Close the curtain and turn on light in bedroom</command>
+Output: {"operations": [{"desc": "close curtain in bedroom", "valid": true, "reason": "bedroom exists, curtain exists, supports close"}, {"desc": "turn on light in bedroom", "valid": true, "reason": "bedroom exists, light exists, supports turn_on"}], "all_valid": true}
+
+# Invalid Example 1: Room doesn't exist
+<home_state>
+living_room:
+  light
+    state: on
+</home_state>
+<command>Turn on heater in bedroom</command>
+Output: {"operations": [{"desc": "turn on heater in bedroom", "valid": false, "reason": "bedroom does not exist in home_state"}], "all_valid": false}
+
+# Invalid Example 2: Multiple operations, all devices missing
+<home_state>
+kitchen:
+  light
+    state: off
+</home_state>
+<command>Turn on AC and heater in bedroom</command>
+Output: {"operations": [{"desc": "turn on AC in bedroom", "valid": false, "reason": "bedroom does not exist in home_state"}, {"desc": "turn on heater in bedroom", "valid": false, "reason": "bedroom does not exist in home_state"}], "all_valid": false}
+
+# Mixed Example 1: Some valid, some invalid
+<home_state>
+bedroom:
+  light
+    state: on
+    brightness: 70
+  air_conditioner
+    state: off
+    temperature: 26
+</home_state>
+<command>Turn on light and heater in bedroom</command>
+Output: {"operations": [{"desc": "turn on light in bedroom", "valid": true, "reason": "bedroom exists, light exists, supports turn_on"}, {"desc": "turn on heater in bedroom", "valid": false, "reason": "heater does not exist in bedroom"}], "all_valid": false}
+
+# Mixed Example 2: Attribute doesn't exist
+<home_state>
+living_room:
+  light
+    state: on
+    brightness: 50
+  curtain
+    state: open
+    degree: 80
+</home_state>
+<command>Close curtain, turn off light, and turn on humidifier in living room</command>
+Output: {"operations": [{"desc": "close curtain in living_room", "valid": true, "reason": "living_room exists, curtain exists, supports close"}, {"desc": "turn off light in living_room", "valid": true, "reason": "living_room exists, light exists, supports turn_off"}, {"desc": "turn on humidifier in living_room", "valid": false, "reason": "humidifier does not exist in living_room"}], "all_valid": false}
+
+"""
 
 IA_USER = """<home_state>
 {state}
@@ -45,7 +130,8 @@ IA_USER = """<home_state>
 {command}
 </command>
 
-Analyze each operation and output JSON only."""
+Analyze EACH operation carefully. Check room existence, device existence, and attribute support.
+Output ONLY the JSON, no other text."""
 
 
 # ============================================
@@ -196,10 +282,13 @@ class GroundingValidator:
 # 数据集类
 # ============================================
 class AblationDataset:
-    def __init__(self, tokenizer, use_few_shot=True, sample_size=None, seed=42):
+    def __init__(self, tokenizer, use_few_shot=True, sample_size=None, seed=42, test_data_path=None):
         self.tokenizer = tokenizer
         
-        with open(TEST_DATA_PATH, "r", encoding="utf-8") as f:
+        # 使用指定的测试数据路径，如果没有指定则使用默认路径
+        data_path = test_data_path if test_data_path else TEST_DATA_PATH
+        
+        with open(data_path, "r", encoding="utf-8") as f:
             lines = f.readlines()
         
         if sample_size and sample_size < len(lines):
@@ -279,9 +368,17 @@ class QwenModel:
         )
         self.model.eval()
         print("Model loaded!")
+        
+        # 性能统计
+        self.total_tokens = 0
+        self.total_calls = 0
+        self.total_time = 0.0
     
     @torch.inference_mode()
     def generate(self, prompt, max_tokens=512, is_chat=True):
+        """生成回复，并统计性能指标"""
+        start_time = time.time()
+        
         if is_chat:
             messages = [{"role": "user", "content": prompt}]
             text = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
@@ -289,6 +386,9 @@ class QwenModel:
             text = prompt
         
         inputs = self.tokenizer([text], return_tensors="pt").to(self.model.device)
+        
+        # 统计输入 tokens
+        input_tokens = len(inputs['input_ids'][0])
         
         outputs = self.model.generate(
             **inputs,
@@ -298,8 +398,39 @@ class QwenModel:
             use_cache=True
         )
         
-        response = outputs[0][len(inputs['input_ids'][0]):]
-        return self.tokenizer.decode(response, skip_special_tokens=True)
+        # 统计输出 tokens
+        output_tokens = len(outputs[0]) - input_tokens
+        
+        response = self.tokenizer.decode(outputs[0][len(inputs['input_ids'][0]):], skip_special_tokens=True)
+        
+        # 更新统计
+        elapsed_time = time.time() - start_time
+        self.total_tokens += (input_tokens + output_tokens)
+        self.total_calls += 1
+        self.total_time += elapsed_time
+        
+        return response, {
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "total_tokens": input_tokens + output_tokens,
+            "latency": elapsed_time
+        }
+    
+    def get_stats(self):
+        """获取性能统计"""
+        return {
+            "total_tokens": self.total_tokens,
+            "total_calls": self.total_calls,
+            "total_time": self.total_time,
+            "avg_tokens_per_call": self.total_tokens / self.total_calls if self.total_calls > 0 else 0,
+            "avg_latency": self.total_time / self.total_calls if self.total_calls > 0 else 0
+        }
+    
+    def reset_stats(self):
+        """重置统计"""
+        self.total_tokens = 0
+        self.total_calls = 0
+        self.total_time = 0.0
 
 
 # ============================================
@@ -311,69 +442,140 @@ def oracle_intent_analysis(item):
     
     # 单指令类型
     if item_type == "normal":
-        return "all_valid", {"oracle": True, "type": item_type}
+        diagnosis = {"summary": f"Oracle: all_valid (type: {item_type})"}
+        return "all_valid", {"oracle": True, "type": item_type}, diagnosis
     elif item_type in ["unexist_device", "unexist_attribute"]:
-        return "all_invalid", {"oracle": True, "type": item_type}
+        diagnosis = {"summary": f"Oracle: all_invalid (type: {item_type})"}
+        return "all_invalid", {"oracle": True, "type": item_type}, diagnosis
     
     # 多指令类型
     if item_type.startswith("multi"):
         if "_normal" in item_type:
-            return "all_valid", {"oracle": True, "type": item_type}
+            diagnosis = {"summary": f"Oracle: all_valid (type: {item_type})"}
+            return "all_valid", {"oracle": True, "type": item_type}, diagnosis
         elif "_mix" in item_type:
-            return "mixed", {"oracle": True, "type": item_type}
+            diagnosis = {"summary": f"Oracle: mixed (type: {item_type})"}
+            return "mixed", {"oracle": True, "type": item_type}, diagnosis
         elif "_unexist_device" in item_type or "_unexist_attribute" in item_type:
-            return "all_invalid", {"oracle": True, "type": item_type}
+            diagnosis = {"summary": f"Oracle: all_invalid (type: {item_type})"}
+            return "all_invalid", {"oracle": True, "type": item_type}, diagnosis
     
     # 默认（未知类型）
-    return "all_valid", {"oracle": True, "type": item_type}
+    diagnosis = {"summary": f"Oracle: all_valid (type: {item_type}, unknown)"}
+    return "all_valid", {"oracle": True, "type": item_type}, diagnosis
 
 
-def intent_analysis(model, item):
-    """Stage 1: 意图分析（使用模型）"""
-    prompt = IA_USER.format(
-        state=item["state_str"],
-        methods=item["method_str"],
-        command=item["input"]
-    )
+def intent_analysis(model, item, use_few_shot=True):
+    """Stage 1: 意图分析（使用模型），返回诊断理由"""
+    # 构建 prompt
+    if use_few_shot:
+        # 使用 few-shot 示例
+        user_prompt = IA_FEW_SHOT_EXAMPLES + "\n# Now analyze this command:\n\n" + IA_USER.format(
+            state=item["state_str"],
+            methods=item["method_str"],
+            command=item["input"]
+        )
+    else:
+        # 不使用 few-shot
+        user_prompt = IA_USER.format(
+            state=item["state_str"],
+            methods=item["method_str"],
+            command=item["input"]
+        )
     
     messages = [
         {"role": "system", "content": IA_SYSTEM},
-        {"role": "user", "content": prompt}
+        {"role": "user", "content": user_prompt}
     ]
     text = model.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     
-    response = model.generate(text, max_tokens=256, is_chat=False)
+    response, perf_stats = model.generate(text, max_tokens=256, is_chat=False)
+    
+    # 构建诊断理由
+    diagnosis = {
+        "raw_response": response[:200],  # 保留前200字符
+        "perf": perf_stats
+    }
     
     try:
-        if "{" in response:
-            json_str = response[response.find("{"):response.rfind("}")+1]
+        # 更鲁棒的 JSON 提取
+        if "{" in response and "}" in response:
+            # 尝试提取 JSON
+            start_idx = response.find("{")
+            end_idx = response.rfind("}") + 1
+            json_str = response[start_idx:end_idx]
+            
+            # 清理可能的格式问题
+            json_str = json_str.strip()
+            
             result = json.loads(json_str)
+            
+            # 验证必需字段
+            if "operations" not in result or not isinstance(result["operations"], list):
+                raise ValueError("Missing or invalid 'operations' field")
             
             all_valid = result.get("all_valid", True)
             operations = result.get("operations", [])
             
+            # 确保每个操作都有必需字段
+            for op in operations:
+                if "valid" not in op:
+                    op["valid"] = True  # 默认为 valid
+                if "desc" not in op:
+                    op["desc"] = "unknown operation"
+                if "reason" not in op:
+                    op["reason"] = "no reason provided"
+            
             valid_count = sum(1 for op in operations if op.get("valid", True))
             invalid_count = len(operations) - valid_count
             
+            # 提取诊断理由
+            diagnosis["operations"] = operations
+            diagnosis["valid_count"] = valid_count
+            diagnosis["invalid_count"] = invalid_count
+            
+            # 生成简短的诊断文本
             if invalid_count == 0:
-                return "all_valid", result
+                diagnosis["summary"] = "All operations are valid and executable."
+                return "all_valid", result, diagnosis
             elif valid_count == 0:
-                return "all_invalid", result
+                diagnosis["summary"] = "All operations are invalid. " + "; ".join([op.get("reason", "") for op in operations[:3]])
+                return "all_invalid", result, diagnosis
             else:
-                return "mixed", result
-    except:
-        pass
+                valid_ops = [op.get("desc", "unknown") for op in operations if op.get("valid", True)]
+                invalid_ops = [op.get("desc", "unknown") for op in operations if not op.get("valid", True)]
+                diagnosis["summary"] = f"Mixed: {valid_count} valid, {invalid_count} invalid. Valid: {', '.join(valid_ops[:2])}. Invalid: {', '.join(invalid_ops[:2])}."
+                return "mixed", result, diagnosis
+        else:
+            raise ValueError("No JSON found in response")
+    except Exception as e:
+        diagnosis["error"] = str(e)
+        diagnosis["summary"] = "Failed to parse IA response."
+        diagnosis["parse_error_detail"] = f"Error: {str(e)}, Response: {response[:100]}"
     
-    return "all_valid", {"raw": response}
+    # 解析失败时，默认返回 all_valid（保守策略）
+    return "all_valid", {"raw": response}, diagnosis
 
 
 # ============================================
 # 代码生成
 # ============================================
-def generate_code(model, item):
-    """Stage 2: 代码生成"""
-    response = model.generate(item["gen_input"], max_tokens=512, is_chat=True)
-    return response
+def generate_code(model, item, ia_diagnosis=None):
+    """Stage 2: 代码生成，可选地使用 IA 诊断理由"""
+    
+    # 如果有 IA 诊断，添加到 prompt 中
+    if ia_diagnosis and ia_diagnosis.get("summary"):
+        # 在原始 prompt 前添加 IA 诊断信息
+        ia_hint = f"\n<intent_analysis>\nThe intent analyzer suggests: {ia_diagnosis['summary']}\n</intent_analysis>\n\n"
+        enhanced_input = item["gen_input"].replace(
+            "<User instructions:>",
+            ia_hint + "<User instructions:>"
+        )
+        response, perf_stats = model.generate(enhanced_input, max_tokens=512, is_chat=True)
+    else:
+        response, perf_stats = model.generate(item["gen_input"], max_tokens=512, is_chat=True)
+    
+    return response, perf_stats
 
 
 # ============================================
@@ -386,7 +588,8 @@ def run_ablation_study(
     use_grounding=True,
     sample_size=None,
     seed=42,
-    use_few_shot=True
+    use_few_shot=True,
+    test_data_path=None  # 新增：自定义测试数据路径
 ):
     """
     运行消融实验
@@ -399,6 +602,7 @@ def run_ablation_study(
         sample_size: 抽样数量
         seed: 随机种子
         use_few_shot: 是否使用few-shot
+        test_data_path: 自定义测试数据路径（可选）
     """
     print(f"\n{'='*70}")
     print(f"消融实验: {experiment_name}")
@@ -418,7 +622,8 @@ def run_ablation_study(
         model.tokenizer,
         use_few_shot=use_few_shot,
         sample_size=sample_size,
-        seed=seed
+        seed=seed,
+        test_data_path=test_data_path
     )
     
     results = []
@@ -432,6 +637,16 @@ def run_ablation_study(
         "grounding_skipped": 0
     }
     
+    # 性能统计
+    perf_stats = {
+        "ia_tokens": 0,
+        "ia_calls": 0,
+        "ia_time": 0.0,
+        "codegen_tokens": 0,
+        "codegen_calls": 0,
+        "codegen_time": 0.0
+    }
+    
     start_time = time.time()
     
     for i in tqdm(range(len(dataset)), desc=f"Testing {experiment_name}"):
@@ -441,16 +656,23 @@ def run_ablation_study(
         validator = GroundingValidator(item["home_status"], item["methods"])
         
         ia_status = "disabled"
+        ia_diagnosis = None
         grounding_status = "disabled"
         
         # ===== Stage 1: 意图分析 (可选) =====
         if use_ia:
             if use_oracle:
                 # 使用Oracle IA（真实标签）
-                ia_status, ia_result = oracle_intent_analysis(item)
+                ia_status, ia_result, ia_diagnosis = oracle_intent_analysis(item)
             else:
-                # 使用模型IA
-                ia_status, ia_result = intent_analysis(model, item)
+                # 使用模型IA（支持 few-shot），返回诊断理由
+                ia_status, ia_result, ia_diagnosis = intent_analysis(model, item, use_few_shot=use_few_shot)
+                
+                # 统计 IA 性能
+                if "perf" in ia_diagnosis:
+                    perf_stats["ia_tokens"] += ia_diagnosis["perf"]["total_tokens"]
+                    perf_stats["ia_calls"] += 1
+                    perf_stats["ia_time"] += ia_diagnosis["perf"]["latency"]
             
             if ia_status == "all_valid":
                 stats["ia_all_valid"] += 1
@@ -461,11 +683,22 @@ def run_ablation_study(
         
         # ===== Stage 2: 代码生成 =====
         if use_ia and ia_status == "all_invalid":
-            final_output = "{error_input}"
+            # 根据操作数量生成对应数量的 error_input
+            operation_count = len(ia_diagnosis.get("operations", []))
+            if operation_count > 1:
+                final_output = "{" + ",".join(["error_input"] * operation_count) + "}"
+            else:
+                final_output = "{error_input}"
             grounding_status = "skipped"
             stats["grounding_skipped"] += 1
         else:
-            raw_output = generate_code(model, item)
+            # 传递 IA 诊断理由给代码生成
+            raw_output, codegen_perf = generate_code(model, item, ia_diagnosis=ia_diagnosis if use_ia else None)
+            
+            # 统计 CodeGen 性能
+            perf_stats["codegen_tokens"] += codegen_perf["total_tokens"]
+            perf_stats["codegen_calls"] += 1
+            perf_stats["codegen_time"] += codegen_perf["latency"]
             
             # ===== Stage 3: Grounding 验证 (可选) =====
             if use_grounding:
@@ -497,6 +730,7 @@ def run_ablation_study(
             "expected": item["output"],
             "type": item["type"],
             "ia_status": ia_status,
+            "ia_diagnosis": ia_diagnosis.get("summary", "") if ia_diagnosis else "",
             "grounding": grounding_status
         })
         
@@ -504,6 +738,7 @@ def run_ablation_study(
             save_results(results, f"ablation_{experiment_name}.json")
     
     end_time = time.time()
+    total_time = end_time - start_time
     
     save_results(results, f"ablation_{experiment_name}.json")
     
@@ -511,8 +746,33 @@ def run_ablation_study(
     print(f"\n{'='*70}")
     print(f"实验完成: {experiment_name}")
     print(f"{'='*70}")
-    print(f"总耗时: {end_time - start_time:.1f}s")
+    print(f"总耗时: {total_time:.1f}s")
     print(f"总样本数: {stats['total']}")
+    print(f"平均耗时: {total_time/stats['total']:.2f}s/sample")
+    
+    # 性能统计
+    print(f"\n【性能统计】")
+    if use_ia and not use_oracle:
+        print(f"  IA 模块:")
+        print(f"    - 调用次数: {perf_stats['ia_calls']}")
+        print(f"    - 总 Tokens: {perf_stats['ia_tokens']:,}")
+        print(f"    - 平均 Tokens/调用: {perf_stats['ia_tokens']/perf_stats['ia_calls']:.0f}" if perf_stats['ia_calls'] > 0 else "    - 平均 Tokens/调用: 0")
+        print(f"    - 总耗时: {perf_stats['ia_time']:.1f}s")
+        print(f"    - 平均延迟: {perf_stats['ia_time']/perf_stats['ia_calls']:.2f}s/调用" if perf_stats['ia_calls'] > 0 else "    - 平均延迟: 0s/调用")
+    
+    print(f"  CodeGen 模块:")
+    print(f"    - 调用次数: {perf_stats['codegen_calls']}")
+    print(f"    - 总 Tokens: {perf_stats['codegen_tokens']:,}")
+    print(f"    - 平均 Tokens/调用: {perf_stats['codegen_tokens']/perf_stats['codegen_calls']:.0f}" if perf_stats['codegen_calls'] > 0 else "    - 平均 Tokens/调用: 0")
+    print(f"    - 总耗时: {perf_stats['codegen_time']:.1f}s")
+    print(f"    - 平均延迟: {perf_stats['codegen_time']/perf_stats['codegen_calls']:.2f}s/调用" if perf_stats['codegen_calls'] > 0 else "    - 平均延迟: 0s/调用")
+    
+    total_tokens = perf_stats['ia_tokens'] + perf_stats['codegen_tokens']
+    total_calls = perf_stats['ia_calls'] + perf_stats['codegen_calls']
+    print(f"  总计:")
+    print(f"    - 总 API 调用: {total_calls}")
+    print(f"    - 总 Tokens: {total_tokens:,}")
+    print(f"    - 平均 Tokens/sample: {total_tokens/stats['total']:.0f}")
     
     if use_ia:
         print(f"\n【意图分析统计】")
@@ -534,7 +794,20 @@ def run_ablation_study(
     print(f"\n结果已保存: {output_path}")
     print(f"{'='*70}\n")
     
-    return results, stats
+    # 保存性能统计
+    perf_stats_file = os.path.join(RESULTS_DIR, f"ablation_{experiment_name}_perf.json")
+    with open(perf_stats_file, "w", encoding="utf-8") as f:
+        json.dump({
+            "experiment": experiment_name,
+            "total_time": total_time,
+            "total_samples": stats['total'],
+            "avg_time_per_sample": total_time / stats['total'],
+            "performance": perf_stats,
+            "statistics": stats
+        }, f, ensure_ascii=False, indent=2)
+    print(f"性能统计已保存: {perf_stats_file}\n")
+    
+    return results, stats, perf_stats
 
 
 def save_results(results, filename):
@@ -556,6 +829,7 @@ if __name__ == "__main__":
     parser.add_argument("--sample_size", type=int, default=None, help="抽样数量")
     parser.add_argument("--seed", type=int, default=42, help="随机种子")
     parser.add_argument("--no_few_shot", action="store_true", help="不使用 few-shot")
+    parser.add_argument("--test_data", type=str, default=None, help="自定义测试数据路径（可选）")
     
     args = parser.parse_args()
     
@@ -604,6 +878,8 @@ if __name__ == "__main__":
     print(f"开始消融实验")
     print(f"{'='*70}")
     print(f"实验: {config['description']}")
+    if args.test_data:
+        print(f"测试数据: {args.test_data}")
     print(f"{'='*70}\n")
     
     run_ablation_study(
@@ -613,5 +889,6 @@ if __name__ == "__main__":
         use_grounding=config["use_grounding"],
         sample_size=args.sample_size,
         seed=args.seed,
-        use_few_shot=not args.no_few_shot
+        use_few_shot=not args.no_few_shot,
+        test_data_path=args.test_data
     )

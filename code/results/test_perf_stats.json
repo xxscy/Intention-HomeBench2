@@ -1,0 +1,23 @@
+{
+  "experiment": "test_experiment",
+  "total_time": 100.5,
+  "total_samples": 50,
+  "avg_time_per_sample": 2.01,
+  "performance": {
+    "ia_tokens": 42500,
+    "ia_calls": 50,
+    "ia_time": 45.2,
+    "codegen_tokens": 75000,
+    "codegen_calls": 48,
+    "codegen_time": 55.3
+  },
+  "statistics": {
+    "total": 50,
+    "ia_all_valid": 20,
+    "ia_all_invalid": 10,
+    "ia_mixed": 20,
+    "grounding_valid": 30,
+    "grounding_invalid": 15,
+    "grounding_skipped": 5
+  }
+}
